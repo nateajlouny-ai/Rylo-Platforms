@@ -1,131 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Rylo Platforms</title>
-  <meta name="description" content="How Rylo Platforms collects, uses, and protects your personal information, including phone numbers, email addresses, and SMS opt-in data.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
-  <script src="/booking.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Rylo Platforms</title>
+<meta name="description" content="How Rylo Platforms collects, uses, and protects your personal information, including phone numbers, email addresses, and SMS opt-in data.">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/rylo.css">
+<style>
+.legal-hero{position:relative;padding:clamp(140px,18vh,190px) 0 clamp(48px,6vw,72px)}
+.legal-hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(125,211,252,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.05) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 25% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 25% 30%,#000 10%,transparent 75%)}
+.legal-hero .h1{margin-top:22px;font-size:clamp(2.6rem,1.4rem + 4vw,5rem)}
+.legal-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;color:var(--muted);font-size:.92rem}
+.legal-meta span{display:inline-flex;align-items:center;gap:8px}
+.legal-meta svg{width:16px;height:16px;color:var(--glow)}
+.legal{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-bottom:clamp(80px,10vw,130px)}
+.toc{position:sticky;top:110px}
+.toc h2{margin:0 0 14px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--glow)}
+.toc ol{display:grid;gap:2px;border-left:1px solid var(--line)}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:1px solid transparent;font-size:.92rem;color:var(--muted);transition:color .3s,border-color .3s}
+.toc a:hover,.toc a.is-active{color:#fff;border-left-color:var(--glow)}
+.legal__body{padding:clamp(28px,4vw,56px)}
+.legal__body > * + *{margin-top:18px}
+.legal__body h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,1.25rem + .9vw,2rem);line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:52px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:100px}
+.legal__body h3{font-size:1.08rem;font-weight:600;color:#fff;margin-top:30px}
+.legal__body p,.legal__body li,.legal__body address{color:var(--body);font-size:1.02rem;line-height:1.8}
+.legal__body strong{color:#fff;font-weight:600}
+.legal__body a{color:var(--ice);text-decoration:underline;text-decoration-color:rgba(186,230,253,.4);text-underline-offset:3px;transition:text-decoration-color .3s}
+.legal__body a:hover{text-decoration-color:var(--ice)}
+.legal__body ul{display:grid;gap:10px;padding-left:0}
+.legal__body li{position:relative;padding-left:28px}
+.legal__body li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px rgba(56,189,248,.7)}
+.legal__body address{font-style:normal;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.legal__note{padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(56,189,248,.05));box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+.legal__note p{color:#fff}
+.legal__body > .legal__note + p{margin-top:28px}
+@media (max-width:960px){.legal{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;gap:0 16px}.toc a{padding-left:0;border-left:0}}
+@media (max-width:560px){.toc ol{grid-template-columns:minmax(0,1fr)}.legal__body{padding:24px 20px;border-radius:18px}}
+</style>
 </head>
-<body class="rp">
+<body>
+<div class="page" id="top">
+  <div class="bg" aria-hidden="true"><div class="glow glow--1"></div><div class="glow glow--2"></div></div>
 
-  <header class="rp-header">
-    <div class="rp-container wide">
-      <a href="/" class="rp-logo">
-        <img src="https://i.imgur.com/97muSNQ.jpeg" alt="Rylo Platforms logo">
-        <span>Rylo Platforms</span>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="/" aria-label="Rylo Platforms home">
+        <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40">
+        <span class="wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
       </a>
-      <nav>
-        <a href="/" class="rp-hide-sm">Home</a>
-        <a href="/book" data-booking class="rp-btn">Book a Call</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#how">How It Works</a>
+        <a href="/#about">About</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#pricing" class="btn btn--ghost">Get Pricing <span class="arrow" aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="rp-main">
-    <div class="rp-container">
-      <h1>Privacy Policy</h1>
-      <p class="rp-updated">Last updated: November 21, 2026</p>
-
-      <div class="rp-highlight">
-        <p><strong>Your information stays private.</strong> Phone numbers, email addresses, and any other details you give us are kept confidential and used only by Rylo Platforms to respond to you and provide our services. We do not sell, rent, or share your personal information with third parties for marketing or promotional purposes.</p>
+  <main>
+    <section class="legal-hero">
+      <div class="wrap">
+        <span class="eyebrow">Legal</span>
+        <h1 class="h1">Privacy <em>Policy</em></h1>
+        <div class="legal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Last updated: November 21, 2026</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6L12 3z"/></svg>We never sell your information</span>
+        </div>
       </div>
+    </section>
 
-      <p>Rylo Platforms ("we," "us," or "our") is a marketing agency for home improvement contractors. We respect your privacy. This Privacy Policy explains what information we collect when you visit our website, use our chat widget, fill out a form, text with us, or book a call, and how we use and protect that information.</p>
+    <div class="wrap legal">
+      <aside class="toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">On this page</h2>
+        <nav aria-labelledby="toc-h">
+          <ol>
+            <li><a href="#who-we-are">Who We Are</a></li>
+            <li><a href="#information-we-collect">Information We Collect</a></li>
+            <li><a href="#how-we-use-your-information">How We Use Your Information</a></li>
+            <li><a href="#how-we-share-information">How We Share Information</a></li>
+            <li><a href="#sms-text-messaging">SMS / Text Messaging</a></li>
+            <li><a href="#email-communications">Email Communications</a></li>
+            <li><a href="#how-we-protect-your-information">How We Protect Your Information</a></li>
+            <li><a href="#your-choices">Your Choices</a></li>
+            <li><a href="#children-s-privacy">Children's Privacy</a></li>
+            <li><a href="#changes-to-this-policy">Changes to This Policy</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article class="card legal__body">
+  <div class="legal__note">
+    <p><strong>Your information stays private.</strong> Phone numbers, email addresses, and any other details you give us are kept confidential and used only by Rylo Platforms to respond to you and provide our services. We do not sell, rent, or share your personal information with third parties for marketing or promotional purposes.</p>
+  </div>
 
-      <h2>Who We Are</h2>
-      <address>
-        <strong>Rylo Platforms</strong><br>
-        7062 Kalmia Hills Ct, Dublin, CA 94568<br>
-        Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
-        Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
-      </address>
+  <p>Rylo Platforms ("we," "us," or "our") is a marketing agency for home improvement contractors. We respect your privacy. This Privacy Policy explains what information we collect when you visit our website, use our chat widget, fill out a form, text with us, or book a call, and how we use and protect that information.</p>
 
-      <h2>Information We Collect</h2>
-      <p>We only collect personal information you choose to give us, such as:</p>
-      <ul>
-        <li>Your name</li>
-        <li>Your email address</li>
-        <li>Your phone number</li>
-        <li>Business details, project details, and any other information you submit through our forms, chat widget, text messages, or booking calendar</li>
-      </ul>
-      <p>We may also collect basic, non-personal technical data (such as browser type, device type, and pages visited) through cookies and similar tools to help our website run properly and to measure the performance of our advertising.</p>
+  <h2 id="who-we-are">Who We Are</h2>
+  <address>
+    <strong>Rylo Platforms</strong><br>
+    7062 Kalmia Hills Ct, Dublin, CA 94568<br>
+    Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
+    Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
+  </address>
 
-      <h2>How We Use Your Information</h2>
-      <p>We use your information only to:</p>
-      <ul>
-        <li>Respond to your questions and messages</li>
-        <li>Schedule, confirm, and send reminders about appointments and consultations</li>
-        <li>Send you information about our contractor growth services that you requested</li>
-        <li>Provide customer support</li>
-        <li>Operate, maintain, and improve our website and services</li>
-      </ul>
+  <h2 id="information-we-collect">Information We Collect</h2>
+  <p>We only collect personal information you choose to give us, such as:</p>
+  <ul>
+    <li>Your name</li>
+    <li>Your email address</li>
+    <li>Your phone number</li>
+    <li>Business details, project details, and any other information you submit through our forms, chat widget, text messages, or booking calendar</li>
+  </ul>
+  <p>We may also collect basic, non-personal technical data (such as browser type, device type, and pages visited) through cookies and similar tools to help our website run properly and to measure the performance of our advertising.</p>
 
-      <h2>How We Share Information</h2>
-      <p>Your phone number, email address, and other personal information are <strong>never sold, rented, or traded</strong>. Access is limited to Rylo Platforms.</p>
-      <p>The only exceptions are trusted service providers that help us run our business, such as our scheduling, CRM, messaging, and website hosting tools. They process your information only on our behalf and are not allowed to use it for their own purposes. We may also disclose information if required by law.</p>
+  <h2 id="how-we-use-your-information">How We Use Your Information</h2>
+  <p>We use your information only to:</p>
+  <ul>
+    <li>Respond to your questions and messages</li>
+    <li>Schedule, confirm, and send reminders about appointments and consultations</li>
+    <li>Send you information about our contractor growth services that you requested</li>
+    <li>Provide customer support</li>
+    <li>Operate, maintain, and improve our website and services</li>
+  </ul>
 
-      <h2>SMS / Text Messaging</h2>
-      <p>If you provide your phone number and opt in (for example, through our website chat widget or booking calendar), you agree to receive text messages from Rylo Platforms about our contractor growth services, responses to your inquiries, and appointment scheduling and reminders. Message frequency varies. Message and data rates may apply. Consent to receive text messages is not a condition of purchase.</p>
-      <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, excluding aggregators and providers of the Text Message services.</strong></p>
+  <h2 id="how-we-share-information">How We Share Information</h2>
+  <p>Your phone number, email address, and other personal information are <strong>never sold, rented, or traded</strong>. Access is limited to Rylo Platforms.</p>
+  <p>The only exceptions are trusted service providers that help us run our business, such as our scheduling, CRM, messaging, and website hosting tools. They process your information only on our behalf and are not allowed to use it for their own purposes. We may also disclose information if required by law.</p>
 
-      <h3>Opting Out and Getting Help</h3>
-      <ul>
-        <li><strong>Opt out:</strong> Reply <strong>STOP</strong> to any message at any time to stop receiving text messages. You will receive one final message confirming you have been unsubscribed.</li>
-        <li><strong>Help:</strong> Reply <strong>HELP</strong> to any message for help, or contact us at <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a> or <a href="tel:+19255050350">+1 (925) 505-0350</a>.</li>
-      </ul>
-      <p>Carriers are not liable for delayed or undelivered messages. For more details, see the SMS Terms in our <a href="/terms#sms-terms">Terms of Service</a>.</p>
+  <h2 id="sms-text-messaging">SMS / Text Messaging</h2>
+  <p>If you provide your phone number and opt in (for example, through our website chat widget or booking calendar), you agree to receive text messages from Rylo Platforms about our contractor growth services, responses to your inquiries, and appointment scheduling and reminders. Message frequency varies. Message and data rates may apply. Consent to receive text messages is not a condition of purchase.</p>
+  <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, excluding aggregators and providers of the Text Message services.</strong></p>
 
-      <h2>Email Communications</h2>
-      <p>If you give us your email address, we may email you about your inquiry or appointment. You can unsubscribe from marketing emails at any time using the link in the email or by contacting us.</p>
+  <h3>Opting Out and Getting Help</h3>
+  <ul>
+    <li><strong>Opt out:</strong> Reply <strong>STOP</strong> to any message at any time to stop receiving text messages. You will receive one final message confirming you have been unsubscribed.</li>
+    <li><strong>Help:</strong> Reply <strong>HELP</strong> to any message for help, or contact us at <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a> or <a href="tel:+19255050350">+1 (925) 505-0350</a>.</li>
+  </ul>
+  <p>Carriers are not liable for delayed or undelivered messages. For more details, see the SMS Terms in our <a href="/terms#sms-terms">Terms of Service</a>.</p>
 
-      <h2>How We Protect Your Information</h2>
-      <p>We use reasonable administrative and technical safeguards to keep your information secure and to prevent unauthorized access, use, or disclosure.</p>
+  <h2 id="email-communications">Email Communications</h2>
+  <p>If you give us your email address, we may email you about your inquiry or appointment. You can unsubscribe from marketing emails at any time using the link in the email or by contacting us.</p>
 
-      <h2>Your Choices</h2>
-      <p>You can ask us at any time to view, update, or delete the personal information we have about you. Just contact us using the information below.</p>
+  <h2 id="how-we-protect-your-information">How We Protect Your Information</h2>
+  <p>We use reasonable administrative and technical safeguards to keep your information secure and to prevent unauthorized access, use, or disclosure.</p>
 
-      <h2>Children's Privacy</h2>
-      <p>Our website and services are intended for adults and businesses. We do not knowingly collect personal information from children under 13.</p>
+  <h2 id="your-choices">Your Choices</h2>
+  <p>You can ask us at any time to view, update, or delete the personal information we have about you. Just contact us using the information below.</p>
 
-      <h2>Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a new "Last updated" date.</p>
+  <h2 id="children-s-privacy">Children's Privacy</h2>
+  <p>Our website and services are intended for adults and businesses. We do not knowingly collect personal information from children under 13.</p>
 
-      <h2>Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy or how your information is handled, contact us:</p>
-      <address>
-        <strong>Rylo Platforms</strong><br>
-        7062 Kalmia Hills Ct, Dublin, CA 94568<br>
-        Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
-        Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
-      </address>
+  <h2 id="changes-to-this-policy">Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a new "Last updated" date.</p>
+
+  <h2 id="contact-us">Contact Us</h2>
+  <p>If you have any questions about this Privacy Policy or how your information is handled, contact us:</p>
+  <address>
+    <strong>Rylo Platforms</strong><br>
+    7062 Kalmia Hills Ct, Dublin, CA 94568<br>
+    Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
+    Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
+  </address>
+      </article>
     </div>
   </main>
 
-  <footer class="rylo-footer">
-    <div class="rf-inner">
-      <address>
-        <strong>Rylo Platforms</strong><br>
-        7062 Kalmia Hills Ct, Dublin, CA 94568<br>
-        Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
-        Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
-      </address>
-      <nav class="rf-links" aria-label="Footer">
-        <a href="/">Home</a>
-        <a href="/book" data-booking>Book a Call</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
-      </nav>
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div>
+          <a class="brand" href="/" aria-label="Rylo Platforms home">
+            <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40" loading="lazy">
+            <span class="wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
+          </a>
+          <p class="foot__tag">Client acquisition machines for home remodeling contractors.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <nav class="foot__list" aria-label="Footer">
+            <a href="/#how">How It Works</a>
+            <a href="/#about">About</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/#pricing">Pricing</a>
+          </nav>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <address class="foot__list">
+            <a href="tel:+19255050350"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(925) 505-0350</a>
+            <a href="mailto:info@ryloplatforms.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@ryloplatforms.com</a>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>7062 Kalmia Hills Ct, Dublin, CA 94568</span>
+          </address>
+        </div>
+      </div>
+      <div class="foot__bot">
+        <p>© <span class="year">2026</span> Rylo Platforms. All rights reserved.</p>
+        <nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav>
+      </div>
     </div>
-    <div class="rf-bottom">&copy; 2026 Rylo Platforms. All rights reserved.</div>
   </footer>
+</div>
 
-  <!-- LeadConnector chat widget (the ONLY SMS opt-in on this page) -->
-  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b00e9d31ac0b6fa595ff42b"></script>
+<script>
+(function () {
+  var nav = document.querySelector('.nav'), y = document.querySelector('.year');
+  if (y) y.textContent = new Date().getFullYear();
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function upd() {
+    nav.classList.toggle('is-scrolled', window.pageYOffset > 12);
+    var cur = 0;
+    for (var i = 0; i < heads.length; i++) if (heads[i] && heads[i].getBoundingClientRect().top < 140) cur = i;
+    links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script>
 
+<!-- LeadConnector chat widget (the ONLY SMS opt-in on this page) -->
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b00e9d31ac0b6fa595ff42b"></script>
 </body>
 </html>
