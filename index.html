@@ -164,6 +164,23 @@
 .modal.is-loaded .modal__loader{opacity:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ---------- mobile menu ---------- */
+.nav__toggle{display:none;position:relative;width:44px;height:44px;margin-right:-10px;border-radius:12px}
+.nav__toggle span{position:absolute;left:12px;right:12px;height:1.5px;border-radius:2px;background:#fff;transition:transform .35s var(--ease),opacity .25s}
+.nav__toggle span:nth-child(1){top:15px}
+.nav__toggle span:nth-child(2){top:21px}
+.nav__toggle span:nth-child(3){top:27px}
+.nav__toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav__toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav__toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 68px);height:calc(100dvh - 68px);overflow-y:auto;background:#05070D;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -20px #000;animation:menuin .35s var(--ease)}
+.menu[hidden]{display:none}
+@keyframes menuin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.menu__in{display:flex;flex-direction:column;padding-top:8px;padding-bottom:24px}
+.menu__in a{display:flex;align-items:center;min-height:54px;font-family:var(--serif);font-size:1.4rem;color:#fff;border-bottom:1px solid rgba(255,255,255,.07)}
+.menu__in .btn{margin-top:20px;width:100%}
+.nav.is-open{background:#05070D;border-bottom-color:rgba(255,255,255,.07)}
+
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
   .prob__top,.roi,.about,.faq{grid-template-columns:minmax(0,1fr)}
@@ -179,23 +196,83 @@
   .step__node{margin:0}
   .step__card{margin-top:0;height:auto}
 }
+@media (max-width:900px){
+  .nav__links{display:none}
+  .nav__toggle{display:block}
+}
 @media (max-width:640px){
-  .hero{padding-top:112px}
-  .hero .h1{margin-top:20px}
-  .hero .lead{margin-top:22px}
-  .ctas{margin-top:30px;gap:4px 18px}
-  .ctas .btn{flex:1 1 100%}
-  .proof{gap:10px 14px;letter-spacing:.14em}
+  .sec{padding:76px 0}
+  .head{margin-bottom:36px}
+  .head .h2{margin-top:14px}
+  .head .body,.head .lead{margin-top:14px}
+  .eyebrow{font-size:.66rem;letter-spacing:.24em}
+  .h2{font-size:clamp(1.85rem,1.3rem + 2.6vw,2.3rem);line-height:1.1}
+  .body{font-size:.97rem;line-height:1.7}
+  .lead{font-size:1.02rem;line-height:1.65}
+  .hero{min-height:auto;padding:116px 0 64px}
+  .hero .h1{margin-top:18px;font-size:clamp(2.2rem,1.5rem + 3.4vw,2.6rem);line-height:1.08}
+  .hero .lead{margin-top:20px}
+  .ctas{margin-top:28px;gap:10px 22px;flex-wrap:nowrap}
+  .ctas .btn{min-height:52px;padding:0 24px;font-size:.98rem}
+  .ctas .link{min-height:52px;font-size:.95rem;white-space:nowrap}
+  .proof{margin-top:24px;gap:10px 12px;font-size:.62rem;letter-spacing:.16em}
+  .proof__sep{display:none}
+  .proof{column-gap:20px}
+  .proof__icon{width:24px;height:24px}
+  .proof__score{font-size:.82rem}
+  .stars svg{width:11px;height:11px}
   .scroll{display:none}
-  .roi__out{grid-template-columns:minmax(0,1fr)}
+  .prob__top{margin-bottom:32px;gap:16px}
+  .prob .h2{font-size:clamp(2.1rem,1.4rem + 3.4vw,2.6rem);margin-top:14px}
+  .leak{padding:24px 22px}
+  .leak::after{left:22px;right:22px}
+  .leak .h3{margin-top:16px;font-size:1.3rem}
+  .leak p{margin-top:8px;font-size:.95rem}
+  .prob__fix{padding:18px 20px;margin-top:28px}
+  .prob__fix p{font-size:1.12rem}
+  .step{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .step__node{width:56px;height:56px}
+  .step__node svg{width:22px;height:22px}
+  .pipe__track{top:28px;bottom:28px;left:27px}
+  .step__card{padding:20px 18px}
+  .step__card h3{font-size:1.18rem;margin-top:8px}
+  .step__card p{font-size:.93rem}
+  .roi__in{padding:22px 20px;gap:26px}
+  .field output{font-size:1.6rem}
+  .money span,.money input{font-size:1.5rem}
+  .money input{min-height:50px}
+  .out{padding:20px;border-radius:18px}
+  .out__v{font-size:2.1rem}
+  .cover{padding:16px 18px;font-size:.95rem}
+  .cover strong{font-size:1.4rem}
+  .about{gap:32px}
+  .about__photo{max-width:none;aspect-ratio:1/1;border-radius:20px}
+  .about__tag strong{font-size:1.15rem}
+  .about__text{margin-top:20px;gap:14px}
+  .about__sig{margin-top:24px;padding-top:20px}
+  .about__sig b{font-size:1.35rem}
+  .faq{gap:28px}
+  .faq__list{gap:10px}
+  .roi__out{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .out--plain{padding:18px 16px}
+  .out--plain .out__k{font-size:.62rem;letter-spacing:.12em}
+  .out--plain .out__v{font-size:1.75rem}
+  .out--plain .out__s{font-size:.8rem}
   .faq__q{padding:16px 18px;font-size:1rem}
   .faq__a p{padding:0 18px 20px}
-  .price{border-radius:24px}
-  .price .btn{width:100%}
+  .price{border-radius:22px;padding:36px 22px}
+  .price .h2{font-size:clamp(1.9rem,1.3rem + 2.8vw,2.4rem);margin-top:16px}
+  .price .lead{margin-top:18px}
+  .price .btn{margin-top:28px;min-height:54px;padding:0 28px;font-size:1rem}
+  .price__trust{flex-direction:column;gap:12px;margin-top:32px;padding-top:22px}
+  .price__trust span{font-size:.92rem}
   .modal{padding:0}
   .modal__panel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}
   .modal__head{padding:16px 14px 14px 20px;padding-top:max(16px,env(safe-area-inset-top))}
   .modal__body{padding:8px 8px max(16px,env(safe-area-inset-bottom))}
+}
+@media (max-width:370px){
+  .ctas{flex-wrap:wrap}
 }
 </style>
   <!-- Meta Pixel Code -->
@@ -240,6 +317,16 @@
         <a href="#faq">FAQ</a>
         <a href="#pricing">Pricing</a>
         <button type="button" class="btn btn--ghost" data-open>Get Pricing <span class="arrow" aria-hidden="true">→</span></button>
+      </nav>
+      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="wrap menu__in" aria-label="Mobile">
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing">Pricing</a>
+        <button type="button" class="btn btn--primary" data-open>Get Pricing <span class="arrow" aria-hidden="true">→</span></button>
       </nav>
     </div>
   </header>
@@ -570,6 +657,18 @@
       ring.classList.toggle('is-hover', !!(e.target.closest && e.target.closest('a, button, input, label, [data-open]')));
     });
   }
+
+  /* mobile menu */
+  var toggle = document.querySelector('.nav__toggle'), menu = document.getElementById('menu');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open; nav.classList.toggle('is-open', open);
+  }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a, button')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900 && !menu.hidden) setMenu(false); });
 
   /* FAQ */
   document.querySelectorAll('.faq__q').forEach(function (btn) {
