@@ -645,6 +645,23 @@
   document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !menu.hidden) { setMenu(false); toggle.focus(); } });
   window.addEventListener('resize', function () { if (window.innerWidth > 900 && !menu.hidden) setMenu(false); });
 
+  /* Pricing links: scroll far enough that the whole pricing card (including its bottom) is visible */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#pricing"]');
+    if (!a) return;
+    var card = document.querySelector('.price');
+    if (!card) return;
+    e.preventDefault();
+    var r = card.getBoundingClientRect(), y = window.pageYOffset, vh = window.innerHeight;
+    var max = doc.scrollHeight - vh;
+    var navH = nav.offsetHeight, padTop = parseFloat(getComputedStyle(card).paddingTop) || 0;
+    var bottomFits = y + r.bottom - vh + 24;               /* card bottom 24px above the screen edge */
+    var keepTop = y + r.top - navH + padTop - 28;          /* never hide the card's first line under the nav */
+    var target = Math.min(max, bottomFits, keepTop);
+    window.scrollTo({ top: Math.max(0, target), behavior: reduce ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#pricing');
+  });
+
   /* FAQ */
   document.querySelectorAll('.faq__q').forEach(function (btn) {
     btn.addEventListener('click', function () {
