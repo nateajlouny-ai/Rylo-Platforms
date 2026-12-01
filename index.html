@@ -78,11 +78,6 @@
 .range::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.12)}
 .range::-moz-range-progress{height:6px;border-radius:99px;background:linear-gradient(90deg,#2563EB,#38BDF8)}
 .range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(56,189,248,.25),0 0 20px rgba(56,189,248,.9)}
-.money{display:flex;align-items:center;margin-top:12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .3s}
-.money:focus-within{box-shadow:inset 0 0 0 1px var(--glow),0 0 24px -6px rgba(56,189,248,.7)}
-.money span{padding-left:18px;font-family:var(--serif);font-size:1.8rem;color:var(--glow)}
-.money input{flex:1;min-width:0;min-height:56px;padding:0 18px 0 6px;background:transparent;border:0;outline:0;color:#fff;font-family:var(--serif);font-weight:500;font-size:1.8rem;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
-.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .roi__out{display:grid;gap:clamp(16px,2vw,20px);grid-template-columns:repeat(2,minmax(0,1fr))}
 .out{padding:clamp(22px,2.6vw,32px);border-radius:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .out__k{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
@@ -239,8 +234,6 @@
   .step__card p{font-size:.93rem}
   .roi__in{padding:22px 20px;gap:26px}
   .field output{font-size:1.6rem}
-  .money span,.money input{font-size:1.5rem}
-  .money input{min-height:50px}
   .out{padding:20px;border-radius:18px}
   .out__v{font-size:2.1rem}
   .cover{padding:16px 18px;font-size:.95rem}
@@ -275,23 +268,9 @@
   .ctas{flex-wrap:wrap}
 }
 </style>
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '28143673481975988');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=28143673481975988&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+<!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
+<script src="/pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=28143673481975988&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div class="page" id="top">
@@ -428,7 +407,7 @@
         <div class="head reveal">
           <span class="eyebrow">Run your numbers</span>
           <h2 class="h2" id="roi-h">What could one booked estimate <em>be worth?</em></h2>
-          <p class="body">Move the sliders to match your business. Remodeling jobs are big tickets, so it doesn't take many wins to pay for a lot of estimates.</p>
+          <p class="body">Move the sliders to match your business. Remodeling jobs are big tickets, so every booked estimate carries real value.</p>
         </div>
         <div class="roi">
           <div class="card roi__in reveal">
@@ -442,10 +421,6 @@
               <input class="range" type="range" id="roi-close" min="10" max="60" step="1" value="25">
               <div class="field__scale" aria-hidden="true"><span>10%</span><span>60%</span></div>
             </div>
-            <div class="field">
-              <div class="field__top"><label for="roi-price">Price per booked estimate</label></div>
-              <div class="money"><span aria-hidden="true">$</span><input type="number" id="roi-price" min="1" step="1" value="150" inputmode="decimal"></div>
-            </div>
           </div>
           <div class="roi__out reveal" style="--d:.12s" aria-live="polite">
             <div class="out out--win">
@@ -453,20 +428,20 @@
               <strong class="out__v" id="roi-rev">$62,500</strong>
               <span class="out__s"><span id="roi-wins">2.5</span> jobs won at a <span id="roi-cr">25%</span> close rate</span>
             </div>
-            <div class="out out--plain">
-              <span class="out__k">Cost of 10 booked estimates</span>
-              <strong class="out__v" id="roi-cost">$1,500</strong>
-              <span class="out__s">Our fee only</span>
-            </div>
             <div class="out out--plain out--ret">
-              <span class="out__k">Return per $1</span>
-              <strong class="out__v" id="roi-ret">$41.67</strong>
-              <span class="out__s">Revenue ÷ estimate cost</span>
+              <span class="out__k">Each booked estimate is worth</span>
+              <strong class="out__v" id="roi-each">$6,250</strong>
+              <span class="out__s">in average revenue</span>
             </div>
-            <p class="cover">Estimate cost per job won: <strong id="roi-cpj">$600</strong><small>At your close rate, it takes <span id="roi-per">4</span> booked estimates to win one job.</small></p>
+            <div class="out out--plain">
+              <span class="out__k">Estimates per job won</span>
+              <strong class="out__v" id="roi-per">4</strong>
+              <span class="out__s">at your close rate</span>
+            </div>
+            <p class="cover">You could pay up to <strong id="roi-max">$625</strong> per booked estimate and still make 10&times; your money.<small>We'll show you exactly what you'd pay on your pricing call.</small></p>
           </div>
         </div>
-        <p class="note reveal">Ad spend is paid directly to Meta and isn't included. Example only. Results vary by market, close rate and project type.</p>
+        <p class="note reveal">Example only. Results vary by market, close rate and project type.</p>
       </div>
     </section>
 
@@ -683,26 +658,23 @@
 
   /* ROI calculator */
   var $ = function (id) { return document.getElementById(id); };
-  var inSize = $('roi-size'), inClose = $('roi-close'), inPrice = $('roi-price');
-  function money(n, dec) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); }
+  var inSize = $('roi-size'), inClose = $('roi-close');
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function fill(el) { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
   function calc() {
-    var S = parseFloat(inSize.value) || 0, C = (parseFloat(inClose.value) || 0) / 100, P = parseFloat(inPrice.value);
+    var S = parseFloat(inSize.value) || 0, C = (parseFloat(inClose.value) || 0) / 100;
     fill(inSize); fill(inClose);
     $('roi-size-out').textContent = money(S);
     $('roi-close-out').textContent = Math.round(C * 100) + '%';
-    var wins = 10 * C, rev = wins * S;
-    $('roi-rev').textContent = money(rev);
+    var wins = 10 * C, each = S * C;
+    $('roi-rev').textContent = money(wins * S);
     $('roi-wins').textContent = String(Math.round(wins * 10) / 10);
     $('roi-cr').textContent = Math.round(C * 100) + '%';
+    $('roi-each').textContent = money(each);
     $('roi-per').textContent = String(Math.round(10 / C) / 10);
-    if (!(P > 0)) { $('roi-cost').textContent = '—'; $('roi-ret').textContent = '—'; $('roi-cpj').textContent = '—'; return; }
-    var cost = 10 * P, cpj = P / C;
-    $('roi-cost').textContent = money(cost, cost % 1 ? 2 : 0);
-    $('roi-ret').textContent = money(rev / cost, 2);
-    $('roi-cpj').textContent = money(cpj, cpj % 1 ? 2 : 0);
+    $('roi-max').textContent = money(each / 10);
   }
-  [inSize, inClose, inPrice].forEach(function (el) { el.addEventListener('input', calc); });
+  [inSize, inClose].forEach(function (el) { el.addEventListener('input', calc); });
   calc();
 
   /* booking modal */
@@ -738,7 +710,13 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-open]');
-    if (b) { e.preventDefault(); if (window.fbq) fbq('track', 'Contact'); openModal(); return; }
+    if (b) {
+      e.preventDefault();
+      /* Contact: fires exactly once per Get Pricing click (single delegated handler for every button) */
+      if (typeof window.fbq === 'function') fbq('track', 'Contact', {}, { eventID: window.ryloEventId() });
+      openModal();
+      return;
+    }
     if (!modal.hidden && (e.target === modal || (e.target.closest && e.target.closest('[data-close]')))) closeModal();
   });
   document.addEventListener('keydown', function (e) {
