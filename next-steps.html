@@ -1,84 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You're Booked — Rylo Platforms</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
-  <script src="/booking.js"></script>
-</head>
-<body class="rp">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Booked — Rylo Platforms</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
+<style>html,body{margin:0;padding:0;background:#05070D}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.rylo-ns{--rylo-bg:#05070D;--rylo-blue:#2563EB;--rylo-glow:#38BDF8;--rylo-body:rgba(255,255,255,.85);--rylo-line:rgba(255,255,255,.08);--rylo-serif:'Instrument Serif',Georgia,'Times New Roman',serif;--rylo-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--rylo-ease:cubic-bezier(.22,1,.36,1);position:relative;isolation:isolate;width:100%;background:var(--rylo-bg);color:#fff;font-family:var(--rylo-sans);font-size:16px;line-height:1.6;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;overflow-x:clip}
+.rylo-ns *,.rylo-ns *::before,.rylo-ns *::after{box-sizing:border-box}
+.rylo-ns :where(h1,h2,h3,p,ul,ol,li){margin:0;padding:0}
+.rylo-ns :where(ul,ol){list-style:none}
+.rylo-ns :where(a){color:inherit;text-decoration:none}
+.rylo-ns :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rylo-ns :where(img,svg){display:block;max-width:100%}
+.rylo-ns :focus-visible{outline:2px solid var(--rylo-glow);outline-offset:3px}
 
-  <header class="rp-header">
-    <div class="rp-container wide">
-      <a href="/" class="rp-logo">
-        <img src="https://i.imgur.com/97muSNQ.jpeg" alt="Rylo Platforms logo">
-        <span>Rylo Platforms</span>
+/* background */
+.rylo-bg{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.rylo-glow{position:absolute;width:min(70vw,760px);aspect-ratio:1;border-radius:50%;animation:rylo-drift 30s ease-in-out infinite alternate;will-change:transform}
+.rylo-glow--1{top:-240px;left:50%;margin-left:-380px;background:radial-gradient(circle,rgba(37,99,235,.42),transparent 65%)}
+.rylo-glow--2{top:35%;right:-30%;background:radial-gradient(circle,rgba(56,189,248,.18),transparent 65%);animation-duration:36s;animation-delay:-10s}
+@keyframes rylo-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5vw,4vh,0) scale(1.08)}100%{transform:translate3d(-4vw,-3vh,0) scale(.95)}}
+
+/* layout + type */
+.rylo-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.rylo-sec{position:relative;padding:clamp(72px,10vw,130px) 0}
+.rylo-sec::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,92%);height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.55) 30%,rgba(37,99,235,.45) 70%,transparent);box-shadow:none;opacity:.6}
+.rylo-head{max-width:760px;margin:0 auto clamp(40px,6vw,64px);text-align:center}
+.rylo-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rylo-glow);line-height:1.3}
+.rylo-eyebrow::before,.rylo-eyebrow::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rylo-glow));box-shadow:0 0 8px var(--rylo-glow)}
+.rylo-eyebrow::after{background:linear-gradient(90deg,var(--rylo-glow),transparent)}
+.rylo-h1{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(3.4rem,1.6rem + 6.5vw,7.5rem);line-height:.95;letter-spacing:-.03em;margin-top:22px}
+.rylo-h2{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(2.1rem,1.25rem + 3.2vw,3.9rem);line-height:1.03;letter-spacing:-.022em;margin-top:18px;text-wrap:balance}
+.rylo-h1 em,.rylo-h2 em{font-style:italic;color:var(--rylo-glow);padding-right:.04em}
+.rylo-accent{display:inline-block;font-style:italic;background:linear-gradient(100deg,#2563EB 0%,#38BDF8 28%,#E0F2FE 46%,#38BDF8 62%,#2563EB 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rylo-sweep 5.5s ease-in-out infinite alternate;padding:0 .1em 0 .02em}
+@keyframes rylo-sweep{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.rylo-lead{margin:24px auto 0;max-width:32em;font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.55;color:#fff}
+.rylo-head .rylo-lead{margin-top:18px}
+
+/* reveal */
+.rylo-js .rylo-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--rylo-ease),transform .9s var(--rylo-ease);transition-delay:var(--d,0s)}
+.rylo-js .rylo-reveal.is-in{opacity:1;transform:none}
+
+/* card */
+.rylo-card{position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.9);transition:transform .5s var(--rylo-ease),box-shadow .5s var(--rylo-ease)}
+.rylo-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(56,189,248,.5),rgba(37,99,235,.12) 35%,rgba(255,255,255,.05) 60%,rgba(56,189,248,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.rylo-card--hover:hover{transform:translateY(-4px);box-shadow:0 30px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(56,189,248,.25),0 0 50px -12px rgba(56,189,248,.45)}
+.rylo-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--rylo-glow);background:radial-gradient(circle at 30% 20%,rgba(56,189,248,.25),rgba(37,99,235,.08));box-shadow:inset 0 0 0 1px rgba(56,189,248,.3),0 0 24px -6px rgba(56,189,248,.6);flex-shrink:0}
+.rylo-icon svg{width:22px;height:22px}
+
+/* nav */
+.rylo-nav{position:relative;z-index:5}
+.rylo-nav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
+.rylo-brand{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.rylo-brand img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;mix-blend-mode:screen;flex-shrink:0}
+.rylo-wordmark{display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;line-height:1;padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+.rylo-wordmark b{display:block;font-family:var(--rylo-sans);font-weight:700;font-size:1.125rem;letter-spacing:.34em;margin-right:-.34em;color:#fff}
+.rylo-wordmark small{display:block;margin-top:6px;font-family:var(--rylo-sans);font-size:.5rem;font-weight:500;letter-spacing:.28em;margin-right:-.28em;color:rgba(255,255,255,.72);text-transform:uppercase}
+.rylo-navcall{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:.9rem;font-weight:600;color:#fff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.45),0 0 24px -8px rgba(56,189,248,.7);transition:background-color .3s,box-shadow .3s}
+.rylo-navcall:hover{background:rgba(56,189,248,.1);box-shadow:inset 0 0 0 1px rgba(56,189,248,.8),0 0 30px -6px rgba(56,189,248,.8)}
+.rylo-navcall svg{width:16px;height:16px;color:var(--rylo-glow)}
+
+/* hero */
+.rylo-hero{position:relative;min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,5vh,64px) 0 clamp(64px,10vh,110px)}
+.rylo-hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-1;background-image:linear-gradient(rgba(125,211,252,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.06) 1px,transparent 1px);background-size:72px 72px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000 10%,transparent 75%);pointer-events:none}
+.rylo-check{position:relative;width:clamp(104px,14vw,132px);aspect-ratio:1;margin:0 auto 30px}
+.rylo-check__ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(56,189,248,.5);animation:rylo-ring 2.8s ease-out infinite}
+@keyframes rylo-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.rylo-check__core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.35),rgba(37,99,235,.18) 55%,rgba(5,7,13,.6));box-shadow:inset 0 0 0 1px rgba(56,189,248,.7),0 0 60px rgba(56,189,248,.55),inset 0 0 30px rgba(56,189,248,.35)}
+.rylo-check svg{width:56%;height:56%;overflow:visible}
+.rylo-check__circle{stroke-dasharray:152;stroke-dashoffset:152;animation:rylo-draw 1s var(--rylo-ease) .2s forwards}
+.rylo-check__tick{stroke-dasharray:40;stroke-dashoffset:40;animation:rylo-draw .6s var(--rylo-ease) 1s forwards;filter:drop-shadow(0 0 6px #38BDF8)}
+@keyframes rylo-draw{to{stroke-dashoffset:0}}
+
+/* steps */
+.rylo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);counter-reset:rylo-s}
+.rylo-stepc{padding:clamp(26px,3vw,36px);display:flex;flex-direction:column}
+.rylo-stepc__top{display:flex;align-items:center;justify-content:space-between}
+.rylo-stepc__n{font-family:var(--rylo-serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--rylo-glow)}
+.rylo-stepc h3{margin-top:24px;font-family:var(--rylo-serif);font-weight:400;font-size:clamp(1.55rem,1.3rem + .8vw,1.95rem);line-height:1.1;letter-spacing:-.01em}
+.rylo-stepc p{margin-top:12px;color:var(--rylo-body);line-height:1.65}
+.rylo-stepc p strong{color:#fff;font-weight:600}
+.rylo-stepc ul{margin-top:14px;display:grid;gap:8px}
+.rylo-stepc li{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:.96rem;line-height:1.5}
+.rylo-stepc li svg{width:16px;height:16px;margin-top:3px;color:var(--rylo-glow);flex-shrink:0}
+.rylo-phone{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:20px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;color:#fff;background:linear-gradient(135deg,#1D4ED8,#2563EB 45%,#38BDF8 130%);box-shadow:inset 0 0 0 1px rgba(125,211,252,.55),0 10px 30px -10px rgba(37,99,235,.9),0 0 24px -6px rgba(56,189,248,.6);transition:transform .3s var(--rylo-ease),filter .3s}
+.rylo-phone:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.rylo-phone svg{width:16px;height:16px}
+
+/* cover */
+.rylo-cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
+.rylo-topics{display:grid;gap:14px}
+.rylo-topic{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:22px}
+.rylo-topic h3{font-size:1.06rem;font-weight:600;line-height:1.35}
+.rylo-topic p{margin-top:4px;color:var(--rylo-body);font-size:.96rem;line-height:1.6}
+.rylo-know{padding:clamp(26px,3vw,40px);background:linear-gradient(180deg,rgba(37,99,235,.18),rgba(56,189,248,.04));box-shadow:0 0 70px -20px rgba(56,189,248,.45)}
+.rylo-know__k{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rylo-glow)}
+.rylo-know h3{margin-top:12px;font-family:var(--rylo-serif);font-weight:400;font-size:clamp(1.8rem,1.4rem + 1.2vw,2.4rem);line-height:1.05}
+.rylo-know ul{margin-top:22px}
+.rylo-know li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.5}
+.rylo-know li:last-child{border-bottom:0;padding-bottom:0}
+.rylo-know li strong{display:block;font-weight:600;color:#fff}
+.rylo-know li span.rylo-know__d{display:block;font-size:.93rem;color:var(--rylo-body);margin-top:2px}
+.rylo-know__ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2563EB,#38BDF8);box-shadow:0 0 14px rgba(56,189,248,.6)}
+.rylo-know__ic svg{width:14px;height:14px}
+
+/* video */
+.rylo-video{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse 70% 70% at 50% 40%,rgba(37,99,235,.35),transparent 70%),linear-gradient(180deg,#0B1222,#060A14);box-shadow:0 0 0 1px rgba(56,189,248,.4),0 0 80px -20px rgba(56,189,248,.5),0 40px 100px -40px #000}
+.rylo-video::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000,transparent 75%);pointer-events:none}
+.rylo-video iframe,.rylo-video video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.rylo-video__ph{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.rylo-play{position:relative;width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#1D4ED8,#2563EB 45%,#38BDF8 130%);box-shadow:inset 0 0 0 1px rgba(125,211,252,.6),0 0 50px rgba(56,189,248,.6)}
+.rylo-play::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(56,189,248,.7);animation:rylo-ring 2.6s ease-out infinite}
+.rylo-play svg{width:34%;height:34%;margin-left:6%}
+.rylo-video__t{font-family:var(--rylo-serif);font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1.15}
+.rylo-video__s{font-size:.82rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rylo-glow)}
+
+/* faq */
+.rylo-faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.rylo-faq__item{border-radius:18px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s,background-color .4s}
+.rylo-faq__item.is-open{background:rgba(37,99,235,.07);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 0 40px -16px rgba(56,189,248,.5)}
+.rylo-faq__q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;text-align:left;font-size:1.06rem;font-weight:600;color:#fff;border-radius:18px}
+.rylo-faq__plus{position:relative;width:32px;height:32px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(56,189,248,.4);transition:transform .4s var(--rylo-ease),background-color .4s}
+.rylo-faq__plus::before,.rylo-faq__plus::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--rylo-glow);border-radius:2px}
+.rylo-faq__plus::after{transform:rotate(90deg);transition:transform .4s var(--rylo-ease)}
+.rylo-faq__q[aria-expanded="true"] .rylo-faq__plus{transform:rotate(180deg);background:rgba(56,189,248,.15)}
+.rylo-faq__q[aria-expanded="true"] .rylo-faq__plus::after{transform:rotate(0)}
+.rylo-faq__a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--rylo-ease),visibility 0s linear .45s}
+.rylo-faq__a.is-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--rylo-ease),visibility 0s}
+.rylo-faq__a > div{overflow:hidden}
+.rylo-faq__a p{padding:0 22px 22px;color:var(--rylo-body);line-height:1.7;max-width:68ch}
+.rylo-faq__a a{color:var(--rylo-glow);text-decoration:underline;text-underline-offset:3px}
+
+/* footer */
+.rylo-foot{position:relative;padding:56px 0 40px}
+.rylo-foot::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,92%);height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.45),transparent)}
+.rylo-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.rylo-foot__contact{display:flex;flex-wrap:wrap;gap:8px 26px}
+.rylo-foot__contact a,.rylo-foot__legal a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;transition:color .3s}
+.rylo-foot__contact a:hover,.rylo-foot__legal a:hover{color:var(--rylo-glow)}
+.rylo-foot__contact svg{width:16px;height:16px;color:var(--rylo-glow)}
+.rylo-foot__bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:28px;padding-top:20px;border-top:1px solid var(--rylo-line);font-size:.86rem;color:var(--rylo-body)}
+.rylo-foot__legal{display:flex;gap:22px}
+
+@media (max-width:960px){
+  .rylo-steps,.rylo-cover{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .rylo-nav__in{height:68px}
+  .rylo-brand{gap:10px}
+  .rylo-brand img{width:36px;height:36px}
+  .rylo-wordmark b{font-size:1rem}
+  .rylo-wordmark small{font-size:.45rem}
+  .rylo-navcall{padding:0 14px}
+  .rylo-navcall__t{display:none}
+  .rylo-hero{min-height:calc(100svh - 68px)}
+    .rylo-topic{grid-template-columns:1fr;gap:14px}
+  .rylo-video{border-radius:18px}
+  .rylo-video__t{font-size:1.15rem}
+  .rylo-faq__q{padding:16px 18px;font-size:1rem}
+  .rylo-faq__a p{padding:0 18px 20px}
+  .rylo-foot__bot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .rylo-ns *,.rylo-ns *::before,.rylo-ns *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rylo-js .rylo-reveal{opacity:1!important;transform:none!important}
+  .rylo-check__circle,.rylo-check__tick{stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+<div class="rylo-ns">
+  <div class="rylo-bg" aria-hidden="true">
+    <div class="rylo-glow rylo-glow--1"></div>
+    <div class="rylo-glow rylo-glow--2"></div>
+  </div>
+
+  <header class="rylo-nav">
+    <div class="rylo-wrap rylo-nav__in">
+      <a class="rylo-brand" href="/" aria-label="Rylo Platforms home">
+        <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40" decoding="async">
+        <span class="rylo-wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
       </a>
-      <nav>
-        <a href="/" class="rp-hide-sm">Home</a>
-        <a href="/book" data-booking class="rp-btn">Book a Call</a>
-      </nav>
+      <a class="rylo-navcall" href="tel:+19255050350" aria-label="Call Rylo Platforms at (925) 505-0350"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="rylo-navcall__t">(925) 505-0350</span></a>
     </div>
   </header>
 
-  <main class="rp-main">
-    <div class="rp-container">
-      <h1>You're Booked!</h1>
-      <p class="rp-intro">Here's what to do before our call.</p>
+  <main>
+    <!-- HERO -->
+    <section class="rylo-hero" aria-labelledby="rylo-ty-h">
+      <div class="rylo-wrap">
+        <div class="rylo-check rylo-reveal" aria-hidden="true">
+          <span class="rylo-check__ring"></span>
+          <span class="rylo-check__core">
+            <svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="rylo-check__circle" cx="26" cy="26" r="24" stroke="rgba(186,230,253,.55)" stroke-width="1.5"/>
+              <path class="rylo-check__tick" d="M15 27l7.5 7.5L38 19" stroke="#E0F2FE" stroke-width="4"/>
+            </svg>
+          </span>
+        </div>
+        <span class="rylo-eyebrow rylo-reveal" style="--d:.1s">Call confirmed</span>
+        <h1 class="rylo-h1 rylo-reveal" id="rylo-ty-h" style="--d:.18s">You're <span class="rylo-accent">booked.</span></h1>
+        <p class="rylo-lead rylo-reveal" style="--d:.26s">Your pricing call is confirmed. The time and details are on their way to your text and email.</p>
+      </div>
+    </section>
 
-      <ol class="rp-steps">
-        <li>
-          <span class="rp-step-num">1</span>
-          <div>
-            <h2>Add it to your calendar</h2>
-            <p>Check your email and click "Add to Calendar" so you don't miss the call.</p>
-          </div>
-        </li>
-        <li>
-          <span class="rp-step-num">2</span>
-          <div>
-            <h2>Show up on time</h2>
-            <p>The call is 30 minutes, and you can join from your phone or computer.</p>
-          </div>
-        </li>
-        <li>
-          <span class="rp-step-num">3</span>
-          <div>
-            <h2>Come ready to talk shop</h2>
-            <p>Come ready to talk about how you're currently getting jobs and how many estimates you run per month.</p>
-          </div>
-        </li>
-      </ol>
+    <!-- BEFORE YOUR CALL -->
+    <section class="rylo-sec" aria-labelledby="rylo-before-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-reveal">
+          <span class="rylo-eyebrow">Before your call</span>
+          <h2 class="rylo-h2" id="rylo-before-h">Three quick things to <em>get the most</em> out of it.</h2>
+        </div>
+        <ol class="rylo-steps">
+          <li class="rylo-card rylo-card--hover rylo-stepc rylo-reveal">
+            <div class="rylo-stepc__top"><span class="rylo-stepc__n">01</span><span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span></div>
+            <h3>Add the invite to your calendar</h3>
+            <p>Open the confirmation email and add the invite so the time is locked in — remodeling weeks fill up fast.</p>
+          </li>
+          <li class="rylo-card rylo-card--hover rylo-stepc rylo-reveal" style="--d:.1s">
+            <div class="rylo-stepc__top"><span class="rylo-stepc__n">02</span><span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span></div>
+            <h3>Save our number</h3>
+            <p>Save <strong>(925) 505-0350</strong> so you recognize us when we call. We may reach out beforehand to grab a little context about your business.</p>
+            <a class="rylo-phone" href="tel:+19255050350"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(925) 505-0350</a>
+          </li>
+          <li class="rylo-card rylo-card--hover rylo-stepc rylo-reveal" style="--d:.2s">
+            <div class="rylo-stepc__top"><span class="rylo-stepc__n">03</span><span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></div>
+            <h3>Have rough numbers ready</h3>
+            <p>Ballparks are fine. We'll use them to price for your market:</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your average project size</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Where your work comes from today</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>How many more jobs you can take on</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <p>Need to reschedule? Use the link in your confirmation email or reach us at <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>.</p>
-    </div>
+    <!-- WHAT WE'LL COVER -->
+    <section class="rylo-sec" aria-labelledby="rylo-cover-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-reveal">
+          <span class="rylo-eyebrow">On the call</span>
+          <h2 class="rylo-h2" id="rylo-cover-h">What we'll <em>cover.</em></h2>
+          <p class="rylo-lead">A straight conversation about whether booked estimates make sense for your business — and what they'd cost.</p>
+        </div>
+        <div class="rylo-cover">
+          <ul class="rylo-topics">
+            <li class="rylo-card rylo-card--hover rylo-topic rylo-reveal">
+              <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+              <div><h3>The booked-estimate model</h3><p>What counts as a booked estimate, how billing works, and why you never pay for clicks or form fills.</p></div>
+            </li>
+            <li class="rylo-card rylo-card--hover rylo-topic rylo-reveal" style="--d:.08s">
+              <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M13 2.5L11 7h3l-2 4.5"/></svg></span>
+              <div><h3>Targeting &amp; instant follow-up</h3><p>How we reach homeowners with a real reason to remodel, respond within seconds, and qualify on budget, timeline and decision-maker.</p></div>
+            </li>
+            <li class="rylo-card rylo-card--hover rylo-topic rylo-reveal" style="--d:.16s">
+              <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+              <div><h3>Pricing for your market</h3><p>Your exact price per booked estimate, based on your service area, services and project size.</p></div>
+            </li>
+            <li class="rylo-card rylo-card--hover rylo-topic rylo-reveal" style="--d:.24s">
+              <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+              <div><h3>Timeline to your first estimates</h3><p>What onboarding looks like and a realistic window for your first booked estimates.</p></div>
+            </li>
+          </ul>
+          <aside class="rylo-card rylo-know rylo-reveal" style="--d:.12s" aria-labelledby="rylo-know-h">
+            <span class="rylo-know__k">Good to know</span>
+            <h3 id="rylo-know-h">How it works, in plain terms.</h3>
+            <ul>
+              <li><span class="rylo-know__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Ad spend goes directly to Meta</strong><span class="rylo-know__d">You pay Meta from your own ad account. We don't mark it up.</span></span></li>
+              <li><span class="rylo-know__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Our fee is per booked estimate</strong><span class="rylo-know__d">Separate from ad spend. No retainers.</span></span></li>
+              <li><span class="rylo-know__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>No-shows are replaced</strong><span class="rylo-know__d">You only pay for estimates where the homeowner shows up.</span></span></li>
+              <li><span class="rylo-know__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Exclusively home remodelers</strong><span class="rylo-know__d">Kitchen &amp; bath, full-home, flooring, cabinets &amp; countertops. Nothing else.</span></span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="rylo-sec" aria-labelledby="rylo-video-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-reveal">
+          <span class="rylo-eyebrow">Watch before we talk</span>
+          <h2 class="rylo-h2" id="rylo-video-h">A quick look at <em>how it works.</em></h2>
+        </div>
+        <div class="rylo-video rylo-reveal">
+          <!-- paste video embed here -->
+          <!-- Paste your iframe (YouTube / Vimeo / Loom) right here. It fills the frame automatically. Then delete the placeholder div below. -->
+          <div class="rylo-video__ph">
+            <span class="rylo-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <p class="rylo-video__t">How booked estimates work for remodelers</p>
+            <p class="rylo-video__s">Video coming soon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="rylo-sec" aria-labelledby="rylo-faq-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-reveal">
+          <span class="rylo-eyebrow">Quick answers</span>
+          <h2 class="rylo-h2" id="rylo-faq-h">Before you <em>ask.</em></h2>
+        </div>
+        <div class="rylo-faq">
+          <div class="rylo-faq__item rylo-reveal">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q1" aria-expanded="false" aria-controls="rylo-faq-a1">Do I need to prepare anything?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a1" role="region" aria-labelledby="rylo-faq-q1"><div><p>Nothing formal. Rough numbers help: your average project size, where your work comes from today and how many more jobs you can handle. Ballparks are completely fine.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.05s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q2" aria-expanded="false" aria-controls="rylo-faq-a2">Who pays for ads?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a2" role="region" aria-labelledby="rylo-faq-q2"><div><p>You pay your ad spend directly to Meta, on your own ad account. Our fee is separate and charged per booked estimate. No-shows are replaced, so you only pay for estimates that actually happen.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.1s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q3" aria-expanded="false" aria-controls="rylo-faq-a3">What if I need to reschedule?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a3" role="region" aria-labelledby="rylo-faq-q3"><div><p>Just reply to your confirmation text and we'll find a new time. You can also call us at <a href="tel:+19255050350">(925) 505-0350</a>.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="rylo-footer">
-    <div class="rf-inner">
-      <address>
-        <strong>Rylo Platforms</strong><br>
-        7062 Kalmia Hills Ct, Dublin, CA 94568<br>
-        Phone: <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
-        Email: <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
-      </address>
-      <nav class="rf-links" aria-label="Footer">
-        <a href="/">Home</a>
-        <a href="/book" data-booking>Book a Call</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
-      </nav>
+  <footer class="rylo-foot">
+    <div class="rylo-wrap">
+      <div class="rylo-foot__in">
+        <a class="rylo-brand" href="/" aria-label="Rylo Platforms home">
+          <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <span class="rylo-wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
+        </a>
+        <div class="rylo-foot__contact">
+          <a href="tel:+19255050350"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(925) 505-0350</a>
+          <a href="mailto:info@ryloplatforms.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@ryloplatforms.com</a>
+        </div>
+      </div>
+      <div class="rylo-foot__bot">
+        <p>© <span class="rylo-year">2026</span> Rylo Platforms. Booked estimates for home remodelers.</p>
+        <nav class="rylo-foot__legal" aria-label="Legal">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </div>
     </div>
-    <div class="rf-bottom">&copy; 2026 Rylo Platforms. All rights reserved.</div>
   </footer>
+</div>
 
+<script>
+(function () {
+  var root = document.querySelector('.rylo-ns');
+  if (!root || root.getAttribute('data-rylo-ready')) return;
+  root.setAttribute('data-rylo-ready', '1');
+  root.classList.add('rylo-js');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var yr = root.querySelector('.rylo-year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  var reveals = root.querySelectorAll('.rylo-reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  root.querySelectorAll('.rylo-faq__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.classList.toggle('is-open', !open);
+      var item = btn.closest('.rylo-faq__item');
+      if (item) item.classList.toggle('is-open', !open);
+    });
+  });
+})();
+</script>
   <!-- LeadConnector chat widget (the ONLY SMS opt-in on this page) -->
   <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b00e9d31ac0b6fa595ff42b"></script>
-
 </body>
 </html>
