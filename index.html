@@ -1,1216 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="facebook-domain-verification" content="6es6w1n45980s83g8zqakfk81lpm4k" />
-  <title>Rylo Platforms — Booked, Qualified Consultations for Home Improvement Contractors</title>
-  <meta name="description" content="Rylo Platforms is a marketing agency for home improvement contractors. We run ad campaigns, build your CRM pipeline and automations, and qualify homeowners before booking consultations onto your calendar.">
-
-  <!-- FONTS — Sora (headings), DM Sans (body), JetBrains Mono (accents) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* ===========================================================
-       CSS VARIABLES
-       =========================================================== */
-    :root {
-      --black:    #000000;
-      --midnight: #0B1F3A;
-      --steel:    #1E3F6D;
-      --electric: #00A8FF;
-      --silver:   #C9D2DC;
-      --bluegray: #6E87A6;
-      --card-bg:  #0D2240;
-      --border:   rgba(0, 168, 255, 0.15);
-      --glow:     rgba(0, 168, 255, 0.25);
-
-      --font-heading: 'Sora', sans-serif;
-      --font-body:    'DM Sans', sans-serif;
-      --font-mono:    'JetBrains Mono', monospace;
-    }
-
-    /* ===========================================================
-       RESET & BASE
-       =========================================================== */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--silver);
-      font-family: var(--font-body);
-      font-size: 1.1rem;
-      font-weight: 400;
-      line-height: 1.7;
-      padding-bottom: 80px;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--silver); line-height: 1.2; }
-    h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); font-weight: 700; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
-    h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 600; }
-    p  { color: var(--silver); }
-
-    a { color: var(--electric); text-decoration: none; transition: color 0.3s ease; }
-    a:hover { color: #5cc8ff; }
-    img { max-width: 100%; display: block; }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .muted { color: var(--bluegray); font-size: 0.9rem; }
-
-    /* Scroll anchor offset so navbar doesn't cover headings */
-    section[id] { scroll-margin-top: 90px; }
-
-    /* ===========================================================
-       BOOKED APPOINTMENTS — GRADIENT TEXT EMPHASIS
-       =========================================================== */
-    .booked-emphasis {
-      background: linear-gradient(135deg, #00A8FF, #1E9FFF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 700;
-    }
-
-    /* ===========================================================
-       BUTTONS
-       =========================================================== */
-    .btn-primary {
-      display: inline-block;
-      padding: 1rem 2.4rem;
-      background: linear-gradient(135deg, var(--steel), var(--electric));
-      color: #fff;
-      font-family: var(--font-heading);
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .btn-primary:hover {
-      color: #fff;
-      box-shadow: 0 8px 25px rgba(0, 168, 255, 0.5);
-      transform: translateY(-2px);
-    }
-
-    .btn-primary:active { transform: translateY(0); }
-    .btn-large { padding: 1.2rem 3rem; font-size: 1.15rem; }
-
-    /* ===========================================================
-       NAVIGATION
-       =========================================================== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 70px;
-      background: rgba(0, 0, 0, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 168, 255, 0.1);
-      z-index: 9000;
-      display: flex;
-      align-items: center;
-    }
-
-    .navbar .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    /* Logo — left side */
-    .nav-left {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    .logo-img {
-      height: 45px;
-      width: auto;
-      margin-right: 12px;
-      border-radius: 6px;
-    }
-
-    .logo-text {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--silver);
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    /* Nav right — links + CTA */
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--silver);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: color 0.3s ease;
-      position: relative;
-      padding-bottom: 4px;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--electric);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover { color: var(--electric); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-cta .btn-primary { padding: 0.65rem 1.6rem; font-size: 0.9rem; }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-
-    .hamburger span {
-      display: block;
-      width: 26px;
-      height: 2px;
-      background: var(--silver);
-      transition: all 0.3s ease;
-    }
-
-    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .hamburger.active span:nth-child(2) { opacity: 0; }
-    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 70px;
-      left: 0;
-      width: 100%;
-      background: rgba(0, 0, 0, 0.97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem;
-      z-index: 8999;
-    }
-
-    .mobile-menu.active {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .mobile-menu a {
-      color: var(--silver);
-      font-family: var(--font-body);
-      font-size: 1.1rem;
-      font-weight: 500;
-      text-decoration: none;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu .btn-primary { text-align: center; margin-top: 0.5rem; }
-
-    /* ===========================================================
-       STICKY BOTTOM BAR — hidden until past hero
-       =========================================================== */
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      z-index: 8999;
-      background: rgba(11, 31, 58, 0.97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(0, 168, 255, 0.2);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(100%);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .sticky-bar.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .sticky-bar-text {
-      color: var(--silver);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
-    .sticky-bar .btn-primary { padding: 0.7rem 1.8rem; font-size: 0.9rem; white-space: nowrap; }
-
-    /* ===========================================================
-       SCROLL ANIMATION UTILITY
-       =========================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ===========================================================
-       SECTION 1: HERO
-       =========================================================== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 70px;
-      position: relative;
-      overflow: hidden;
-      background: var(--black);
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: radial-gradient(ellipse at 30% 50%, rgba(11, 31, 58, 0.7) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background-image:
-        linear-gradient(rgba(0, 168, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 168, 255, 0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-    }
-
-    .hero-glow {
-      position: absolute;
-      top: 20%; right: 15%;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(0, 168, 255, 0.12) 0%, transparent 70%);
-      border-radius: 50%;
-      filter: blur(60px);
-      animation: pulseGlow 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .hero .container {
-      display: grid;
-      grid-template-columns: 55% 45%;
-      gap: 3rem;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-content { padding: 2rem 0; }
-    .hero-content h1 { margin-bottom: 1.5rem; line-height: 1.15; }
-
-    .hero-content .subheadline {
-      font-size: 1.15rem;
-      color: var(--bluegray);
-      margin-bottom: 1.5rem;
-      max-width: 540px;
-      line-height: 1.7;
-    }
-
-    /* Stat badge */
-    .stat-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: rgba(0, 168, 255, 0.08);
-      border: 1px solid rgba(0, 168, 255, 0.2);
-      border-radius: 50px;
-      padding: 0.6rem 1.4rem;
-      margin-bottom: 2rem;
-      font-family: var(--font-mono);
-    }
-
-    .stat-badge .stat-number {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--electric);
-    }
-
-    .stat-badge .stat-label {
-      font-size: 0.85rem;
-      color: var(--bluegray);
-    }
-
-    /* Hero visual */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .appointment-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 0 40px rgba(0, 168, 255, 0.08);
-      animation: floatCard 5s ease-in-out infinite;
-    }
-
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    .appointment-card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .appointment-card-header .status-dot {
-      width: 10px; height: 10px;
-      background: #22c55e;
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-
-    .appointment-card-header span {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: #22c55e;
-      font-weight: 500;
-    }
-
-    .appointment-card-body .appt-label {
-      font-size: 0.8rem;
-      color: var(--bluegray);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
-      font-family: var(--font-mono);
-    }
-
-    .appointment-card-body .appt-value {
-      font-size: 1.05rem;
-      color: var(--silver);
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-    }
-
-    .appointment-card-badge {
-      display: inline-block;
-      background: rgba(0, 168, 255, 0.1);
-      border: 1px solid rgba(0, 168, 255, 0.25);
-      color: var(--electric);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 0.35rem 0.8rem;
-      border-radius: 6px;
-      margin-top: 0.5rem;
-    }
-
-    .floating-stat {
-      position: absolute;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.7rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--silver);
-      box-shadow: 0 0 20px rgba(0, 168, 255, 0.06);
-      white-space: nowrap;
-    }
-
-    .floating-stat.stat-1 { top: 5%; right: 0; animation: floatCard 4s ease-in-out infinite; animation-delay: -1s; }
-    .floating-stat.stat-2 { bottom: 10%; left: -5%; animation: floatCard 5s ease-in-out infinite; animation-delay: -2.5s; }
-
-    .floating-stat .stat-num {
-      color: var(--electric);
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: block;
-    }
-
-    /* ===========================================================
-       SECTION 2: PROBLEM / SOLUTION
-       =========================================================== */
-    .problem-solution {
-      padding: 6rem 0;
-      background: var(--midnight);
-      position: relative;
-    }
-
-    .problem-solution .section-header { text-align: center; margin-bottom: 4rem; }
-    .problem-solution .section-header h2 { margin-bottom: 0.5rem; }
-
-    .ps-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-    }
-
-    .ps-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 2.5rem;
-      border: 1px solid var(--border);
-      transition: all 0.3s ease;
-    }
-
-    .ps-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 40px rgba(0, 168, 255, 0.3);
-    }
-
-    .ps-card-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 2rem; }
-    .ps-card-header h3 { font-size: 1.4rem; }
-    .ps-card.old .ps-card-header h3 { color: var(--bluegray); }
-    .ps-card.new .ps-card-header h3 { color: var(--electric); }
-
-    .ps-card ul { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
-
-    .ps-card ul li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .ps-card.old ul li { color: var(--bluegray); }
-    .ps-card.new ul li { color: var(--silver); }
-
-    .ps-icon {
-      flex-shrink: 0;
-      width: 22px; height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
-    .ps-card.old .ps-icon { background: rgba(110, 135, 166, 0.15); color: var(--bluegray); }
-    .ps-card.new .ps-icon { background: rgba(0, 168, 255, 0.15); color: var(--electric); }
-
-    .ps-cta { text-align: center; margin-top: 3.5rem; }
-
-    /* ===========================================================
-       SECTION 3: HOW IT WORKS
-       =========================================================== */
-    .how-it-works {
-      padding: 6rem 0;
-      background: var(--black);
-      position: relative;
-    }
-
-    .how-it-works .section-header { text-align: left; margin-bottom: 1rem; }
-    .how-it-works .section-header h2 { margin-bottom: 1rem; }
-
-    .how-it-works .section-subheadline {
-      color: var(--bluegray);
-      font-size: 1.1rem;
-      max-width: 650px;
-      margin-bottom: 4rem;
-      line-height: 1.7;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      position: relative;
-    }
-
-    .steps-grid::before {
-      content: '';
-      position: absolute;
-      top: 45px;
-      left: 12.5%;
-      width: 75%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--steel), var(--electric), var(--steel));
-      background-size: 200% 100%;
-      animation: lineFlow 3s linear infinite;
-      z-index: 0;
-    }
-
-    @keyframes lineFlow {
-      0%   { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .step-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      text-align: left;
-      position: relative;
-      z-index: 1;
-      transition: all 0.3s ease;
-    }
-
-    .step-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--electric);
-      box-shadow: 0 12px 40px rgba(0, 168, 255, 0.3);
-    }
-
-    .step-number {
-      font-family: var(--font-mono);
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--electric);
-      margin-bottom: 1rem;
-      line-height: 1;
-    }
-
-    .step-card h3 { margin-bottom: 0.8rem; font-size: 1.15rem; }
-    .step-card p  { color: var(--bluegray); font-size: 0.95rem; line-height: 1.6; }
-
-    .how-it-works .section-note {
-      text-align: center;
-      margin-top: 3rem;
-      color: var(--bluegray);
-      font-size: 0.95rem;
-      font-style: italic;
-    }
-
-    .section-cta { text-align: center; margin-top: 3.5rem; }
-
-    /* ===========================================================
-       SECTION 4: SERVICES
-       =========================================================== */
-    .ai-features {
-      padding: 6rem 0;
-      background: var(--midnight);
-    }
-
-    .ai-features .section-header { text-align: left; margin-bottom: 1rem; }
-    .ai-features .section-header h2 { margin-bottom: 1rem; max-width: 700px; }
-
-    .ai-features .section-subheadline {
-      color: var(--bluegray);
-      font-size: 1.1rem;
-      max-width: 650px;
-      margin-bottom: 4rem;
-      line-height: 1.7;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .feature-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--electric);
-      box-shadow: 0 12px 40px rgba(0, 168, 255, 0.3);
-    }
-
-    .feature-icon {
-      width: 48px; height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 168, 255, 0.1);
-      border: 1px solid rgba(0, 168, 255, 0.2);
-      border-radius: 12px;
-      margin-bottom: 1.2rem;
-      font-size: 1.3rem;
-      color: var(--electric);
-    }
-
-    .feature-card h3 { margin-bottom: 0.8rem; font-size: 1.15rem; color: var(--silver); }
-    .feature-card p  { color: var(--bluegray); font-size: 0.95rem; line-height: 1.6; }
-
-    /* ===========================================================
-       SECTION 5: PRICING
-       =========================================================== */
-    .pricing {
-      padding: 6rem 0;
-      background: var(--black);
-    }
-
-    .pricing .container {
-      display: grid;
-      grid-template-columns: 55% 45%;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .pricing-content h2  { margin-bottom: 1rem; }
-
-    .pricing-content .pricing-sub {
-      color: var(--bluegray);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-      max-width: 500px;
-      line-height: 1.7;
-    }
-
-    .price-tag {
-      font-family: var(--font-mono);
-      font-size: clamp(2.5rem, 4vw, 3.5rem);
-      font-weight: 700;
-      color: var(--electric);
-      margin-bottom: 0.3rem;
-    }
-
-    .price-label { color: var(--bluegray); font-size: 1rem; margin-bottom: 0.5rem; }
-    .price-note  { color: var(--bluegray); font-size: 0.9rem; margin-bottom: 2rem; max-width: 460px; line-height: 1.6; }
-
-    .included-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .included-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 1rem;
-      color: var(--silver);
-    }
-
-    .included-list .check { color: var(--electric); font-size: 1.1rem; flex-shrink: 0; }
-
-    .pricing-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .pricing-mock-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      width: 100%;
-      max-width: 360px;
-      box-shadow: 0 0 40px rgba(0, 168, 255, 0.08);
-      animation: floatCard 6s ease-in-out infinite;
-      animation-delay: -1s;
-    }
-
-    .pricing-mock-card .mock-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1.6rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pricing-mock-card .mock-header .bell-icon {
-      width: 36px; height: 36px;
-      background: rgba(0, 168, 255, 0.1);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--electric);
-      font-size: 1.1rem;
-    }
-
-    .pricing-mock-card .mock-header .mock-title {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--silver);
-    }
-
-    .pricing-mock-card .mock-header .mock-time { font-size: 0.8rem; color: var(--bluegray); }
-
-    .mock-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .mock-row .mock-label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--bluegray);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .mock-row .mock-value { font-size: 0.95rem; color: var(--silver); font-weight: 600; }
-
-    .mock-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.25);
-      color: #22c55e;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      margin-top: 0.8rem;
-    }
-
-    .mock-badge .dot {
-      width: 7px; height: 7px;
-      background: #22c55e;
-      border-radius: 50%;
-      box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
-    }
-
-    /* ===========================================================
-       NEW SECTION: PERFORMANCE-BASED DIFFERENCE
-       =========================================================== */
-    .performance {
-      padding: 6rem 0;
-      background: linear-gradient(180deg, #000000 0%, #0B1F3A 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .performance::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(0, 168, 255, 0.05) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .performance .section-header {
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .performance .section-header h2 { margin-bottom: 1rem; }
-
-    .performance .section-subheadline {
-      text-align: center;
-      color: var(--bluegray);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin: 0 auto 4rem;
-      line-height: 1.7;
-    }
-
-    /* Comparison table */
-    .comparison-table {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .comparison-col {
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .comparison-col-header {
-      padding: 1.2rem 2rem;
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-
-    .comparison-col.traditional .comparison-col-header {
-      background: rgba(110, 135, 166, 0.15);
-      color: var(--bluegray);
-      border: 1px solid rgba(110, 135, 166, 0.2);
-      border-bottom: none;
-      border-radius: 16px 16px 0 0;
-    }
-
-    .comparison-col.rylo .comparison-col-header {
-      background: rgba(0, 168, 255, 0.12);
-      color: var(--electric);
-      border: 1px solid rgba(0, 168, 255, 0.3);
-      border-bottom: none;
-      border-radius: 16px 16px 0 0;
-      box-shadow: 0 0 30px rgba(0, 168, 255, 0.1);
-    }
-
-    .comparison-rows {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .comparison-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.1rem 2rem;
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-bottom: 1px solid;
-    }
-
-    .comparison-col.traditional .comparison-row {
-      border-color: rgba(110, 135, 166, 0.2);
-      background: rgba(110, 135, 166, 0.04);
-    }
-
-    .comparison-col.traditional .comparison-row:last-child {
-      border-radius: 0 0 16px 16px;
-    }
-
-    .comparison-col.rylo .comparison-row {
-      border-color: rgba(0, 168, 255, 0.2);
-      background: rgba(0, 168, 255, 0.03);
-    }
-
-    .comparison-col.rylo .comparison-row:last-child {
-      border-radius: 0 0 16px 16px;
-    }
-
-    .comparison-icon {
-      flex-shrink: 0;
-      width: 22px; height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .comparison-col.traditional .comparison-icon {
-      background: rgba(220, 60, 60, 0.15);
-      color: #f87171;
-    }
-
-    .comparison-col.rylo .comparison-icon {
-      background: rgba(0, 168, 255, 0.15);
-      color: var(--electric);
-    }
-
-    .comparison-col.traditional .comparison-row span {
-      color: var(--bluegray);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .comparison-col.rylo .comparison-row span {
-      color: var(--silver);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .comparison-col.rylo .comparison-row span strong {
-      color: var(--electric);
-    }
-
-    /* ===========================================================
-       SECTION 6: TESTIMONIALS
-       =========================================================== */
-    .testimonials {
-      padding: 6rem 0;
-      background: var(--midnight);
-    }
-
-    .testimonials .section-header { text-align: center; margin-bottom: 4rem; }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .testimonial-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 2rem;
-      border-left: 3px solid var(--electric);
-      transition: all 0.3s ease;
-    }
-
-    .testimonial-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 40px rgba(0, 168, 255, 0.3);
-    }
-
-    .testimonial-card blockquote {
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--silver);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .testimonial-card .author { font-weight: 700; font-size: 0.95rem; color: #fff; }
-    .testimonial-card .location { font-size: 0.85rem; color: var(--bluegray); }
-
-    /* ===========================================================
-       SECTION 7: FINAL CTA
-       =========================================================== */
-    .final-cta {
-      padding: 6rem 0;
-      background: linear-gradient(135deg, var(--midnight), var(--steel));
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .final-cta::before {
-      content: '';
-      position: absolute;
-      top: -50%; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(0, 168, 255, 0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .final-cta .container { position: relative; z-index: 2; }
-
-    .final-cta h2 {
-      margin-bottom: 1.2rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .final-cta .cta-sub {
-      color: var(--bluegray);
-      font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    /* ===========================================================
-       FOOTER
-       =========================================================== */
-    .site-footer {
-      padding: 4rem 0 2rem;
-      background: var(--black);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1.3fr 1fr 0.8fr;
-      gap: 3rem;
-      margin-bottom: 3rem;
-    }
-
-    .footer-brand .footer-logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      margin-bottom: 1rem;
-    }
-
-    .footer-brand .tagline { color: var(--bluegray); font-size: 0.95rem; max-width: 280px; }
-
-    .footer-links h4, .footer-social h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--silver);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 1.2rem;
-    }
-
-    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
-
-    .footer-links ul a {
-      color: var(--bluegray);
-      font-size: 0.95rem;
-      transition: color 0.3s ease;
-    }
-
-    .footer-links ul a:hover { color: var(--electric); }
-
-    .social-links { display: flex; gap: 1rem; }
-
-    .social-link {
-      width: 42px; height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--bluegray);
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-    }
-
-    .social-link:hover {
-      border-color: var(--electric);
-      color: var(--electric);
-      box-shadow: 0 0 15px rgba(0, 168, 255, 0.15);
-    }
-
-    .footer-contact { font-style: normal; color: var(--bluegray); font-size: 0.95rem; line-height: 1.8; }
-    .footer-contact strong { color: var(--silver); }
-    .footer-contact a { color: var(--bluegray); }
-    .footer-contact a:hover { color: var(--electric); }
-
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      text-align: center;
-      color: var(--bluegray);
-      font-size: 0.85rem;
-    }
-
-    /* ===========================================================
-       RESPONSIVE — 1024px
-       =========================================================== */
-    @media (max-width: 1024px) {
-      .hero .container { grid-template-columns: 1fr; text-align: center; }
-      .hero-content { order: 1; }
-      .hero-content .subheadline { max-width: 100%; margin-left: auto; margin-right: auto; }
-      .hero-visual { order: 2; margin-top: 2rem; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .steps-grid::before { display: none; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .pricing .container { grid-template-columns: 1fr; }
-      .pricing-visual { margin-top: 2rem; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* ===========================================================
-       RESPONSIVE — 768px
-       =========================================================== */
-    @media (max-width: 768px) {
-      .nav-right { display: none; }
-      .hamburger { display: flex; }
-      .ps-grid { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .features-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .comparison-table { grid-template-columns: 1fr; }
-      h1 { font-size: clamp(2rem, 6vw, 3rem); }
-      h2 { font-size: clamp(1.7rem, 5vw, 2.5rem); }
-      .floating-stat { display: none; }
-    }
-
-    /* ===========================================================
-       RESPONSIVE — 480px
-       =========================================================== */
-    @media (max-width: 480px) {
-      .container { padding: 0 1.2rem; }
-
-      .sticky-bar {
-        flex-direction: column;
-        gap: 0.8rem;
-        text-align: center;
-        padding: 0.8rem 1.2rem;
-      }
-
-      .sticky-bar-text { font-size: 0.85rem; }
-      body { padding-bottom: 110px; }
-      .hero { padding-top: 90px; }
-      .appointment-card { max-width: 100%; }
-      .pricing-mock-card { max-width: 100%; }
-
-.stat-badge { flex-direction: column; text-align: center; gap: 0.3rem; }
-    }
-  </style>
-  <script src="/booking.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="facebook-domain-verification" content="6es6w1n45980s83g8zqakfk81lpm4k" />
+<title>Rylo Platforms — Booked Estimates for Home Remodelers</title>
+<meta name="description" content="Rylo Platforms books qualified homeowner estimates onto the calendars of home remodeling contractors. Pay per booked estimate. No shared leads, no retainers, no-shows replaced.">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
+<style>html,body{margin:0;padding:0;background:#05070D}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.rylo-lp,.rylo-modal{--rylo-bg:#05070D;--rylo-blue:#2563EB;--rylo-glow:#38BDF8;--rylo-white:#FFFFFF;--rylo-body:rgba(255,255,255,.85);--rylo-line:rgba(255,255,255,.08);--rylo-green:#22C55E;--rylo-serif:'Instrument Serif',Georgia,'Times New Roman',serif;--rylo-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--rylo-ease:cubic-bezier(.22,1,.36,1)}
+.rylo-lp{position:relative;isolation:isolate;background:var(--rylo-bg);color:var(--rylo-white);font-family:var(--rylo-sans);font-size:16px;line-height:1.6;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;overflow-x:clip;width:100%}
+.rylo-lp *,.rylo-lp *::before,.rylo-lp *::after,.rylo-modal *,.rylo-modal *::before,.rylo-modal *::after{box-sizing:border-box}
+.rylo-lp :where(h1,h2,h3,p,ul,ol,li,figure,dl,dd){margin:0;padding:0}
+.rylo-lp :where(ul,ol){list-style:none}
+.rylo-lp :where(a){color:inherit;text-decoration:none}
+.rylo-lp :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rylo-lp :where(img,svg){display:block;max-width:100%}
+.rylo-lp :focus-visible,.rylo-modal :focus-visible{outline:2px solid var(--rylo-glow);outline-offset:3px}
+.rylo-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- background ---------- */
+.rylo-bg{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.rylo-glow{position:absolute;width:min(70vw,780px);aspect-ratio:1;border-radius:50%;animation:rylo-drift 28s ease-in-out infinite alternate;will-change:transform}
+.rylo-glow--1{top:-260px;left:-220px;background:radial-gradient(circle,rgba(37,99,235,.38),transparent 65%)}
+.rylo-glow--2{top:120px;right:-280px;background:radial-gradient(circle,rgba(56,189,248,.22),transparent 65%);animation-duration:34s;animation-delay:-8s}
+.rylo-glow--5{top:84%;left:15%;background:radial-gradient(circle,rgba(37,99,235,.3),transparent 65%);animation-duration:30s;animation-delay:-4s}
+@keyframes rylo-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.08)}100%{transform:translate3d(-4vw,-3vh,0) scale(.95)}}
+
+/* ---------- layout ---------- */
+.rylo-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.rylo-sec{position:relative;padding:clamp(80px,11vw,150px) 0;scroll-margin-top:72px}
+.rylo-sec::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,92%);height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.55) 30%,rgba(37,99,235,.45) 70%,transparent);box-shadow:none;opacity:.6}
+.rylo-head{max-width:780px;margin-bottom:clamp(44px,6vw,76px)}
+.rylo-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.rylo-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rylo-glow);line-height:1.3}
+.rylo-eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rylo-glow));box-shadow:0 0 8px var(--rylo-glow)}
+.rylo-head--center .rylo-eyebrow::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--rylo-glow),transparent);box-shadow:0 0 8px var(--rylo-glow)}
+.rylo-h2{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(2.2rem,1.25rem + 3.5vw,4.2rem);line-height:1.02;letter-spacing:-.022em;color:#fff;margin-top:18px;text-wrap:balance}
+.rylo-h2 em,.rylo-h1 em,.rylo-h3 em{font-style:italic;color:var(--rylo-glow);padding-right:.04em}
+.rylo-h3{font-family:var(--rylo-sans);font-weight:600;font-size:1.14rem;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.rylo-body{color:var(--rylo-body);font-size:clamp(1rem,.96rem + .2vw,1.1rem);line-height:1.7}
+.rylo-head .rylo-body{margin-top:20px;color:#fff}
+
+/* ---------- reveal ---------- */
+.rylo-js .rylo-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s var(--rylo-ease),transform .9s var(--rylo-ease);transition-delay:var(--d,0s)}
+.rylo-js .rylo-reveal.is-in{opacity:1;transform:none}
+
+/* ---------- card ---------- */
+.rylo-card{position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.9);transition:transform .5s var(--rylo-ease),box-shadow .5s var(--rylo-ease)}
+.rylo-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(56,189,248,.5),rgba(37,99,235,.12) 35%,rgba(255,255,255,.05) 60%,rgba(56,189,248,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.rylo-card--hover:hover{transform:translateY(-4px);box-shadow:0 30px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(56,189,248,.25),0 0 50px -12px rgba(56,189,248,.45)}
+.rylo-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--rylo-glow);background:radial-gradient(circle at 30% 20%,rgba(56,189,248,.25),rgba(37,99,235,.08));box-shadow:inset 0 0 0 1px rgba(56,189,248,.3),0 0 24px -6px rgba(56,189,248,.6);flex-shrink:0}
+.rylo-icon svg{width:22px;height:22px}
+
+/* ---------- buttons ---------- */
+.rylo-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;font-family:var(--rylo-sans);font-weight:600;font-size:1rem;letter-spacing:.005em;color:#fff;white-space:nowrap;transition:transform .35s var(--rylo-ease),filter .35s,box-shadow .35s}
+.rylo-btn--primary{background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 45%,#38BDF8 130%);box-shadow:inset 0 0 0 1px rgba(125,211,252,.55),inset 0 1px 0 rgba(255,255,255,.35),0 10px 34px -8px rgba(37,99,235,.9),0 0 26px -6px rgba(56,189,248,.6)}
+.rylo-btn--primary::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1px rgba(56,189,248,.7),0 0 22px rgba(56,189,248,.5);animation:rylo-pulse 4s ease-out infinite;pointer-events:none;opacity:0}
+.rylo-btn--primary:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:inset 0 0 0 1px rgba(186,230,253,.7),inset 0 1px 0 rgba(255,255,255,.4),0 16px 44px -8px rgba(37,99,235,1),0 0 40px -4px rgba(56,189,248,.75)}
+.rylo-btn--primary:active{transform:translateY(0)}
+.rylo-btn--sm{min-height:44px;padding:0 20px;font-size:.92rem}
+.rylo-btn--lg{min-height:60px;padding:0 38px;font-size:1.08rem}
+@keyframes rylo-pulse{0%{opacity:.45;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.08,1.25)}}
+.rylo-arrow{display:inline-block;transition:transform .35s var(--rylo-ease)}
+.rylo-btn:hover .rylo-arrow,.rylo-link:hover .rylo-arrow{transform:translateX(4px)}
+.rylo-link{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 6px;font-weight:500;color:#fff;position:relative}
+.rylo-link span.rylo-link__t{position:relative}
+.rylo-link span.rylo-link__t::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:linear-gradient(90deg,var(--rylo-glow),transparent);transform-origin:left;transition:transform .4s var(--rylo-ease)}
+.rylo-link:hover span.rylo-link__t::after{transform:scaleX(1.0);background:var(--rylo-glow)}
+.rylo-link__ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:var(--rylo-glow)}
+.rylo-link__ic svg{width:14px;height:14px}
+
+/* ---------- nav ---------- */
+.rylo-nav{position:fixed;top:0;left:0;right:0;z-index:60;border-bottom:1px solid transparent;transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.rylo-nav.is-scrolled{background:rgba(5,7,13,.72);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom-color:rgba(56,189,248,.16);box-shadow:0 10px 40px -20px rgba(0,0,0,.9)}
+.rylo-nav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.rylo-brand{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.rylo-brand img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;mix-blend-mode:screen;flex-shrink:0}
+.rylo-wordmark{display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;line-height:1;padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+.rylo-wordmark b{display:block;font-family:var(--rylo-sans);font-weight:700;font-size:1.125rem;letter-spacing:.34em;margin-right:-.34em;color:#fff}
+.rylo-wordmark small{display:block;margin-top:6px;font-family:var(--rylo-sans);font-size:.5rem;font-weight:500;letter-spacing:.28em;margin-right:-.28em;color:rgba(255,255,255,.72);text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.rylo-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(104px,14vh,140px) 0 clamp(56px,8vh,96px)}
+.rylo-hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(125,211,252,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.06) 1px,transparent 1px);background-size:72px 72px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 10%,transparent 75%);pointer-events:none}
+.rylo-hero__grid{display:flex;justify-content:center;width:100%}
+.rylo-hero__copy{max-width:960px;text-align:center}
+.rylo-hero .rylo-lead{margin-left:auto;margin-right:auto}
+.rylo-hero .rylo-ctas,.rylo-hero .rylo-proof{justify-content:center}
+.rylo-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(37,99,235,.1);box-shadow:inset 0 0 0 1px rgba(56,189,248,.3);font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;line-height:1.3}
+.rylo-pill i{width:7px;height:7px;border-radius:50%;background:var(--rylo-glow);box-shadow:0 0 10px var(--rylo-glow),0 0 2px #fff;flex-shrink:0}
+.rylo-h1{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(2.6rem,1.1rem + 5vw,5.9rem);line-height:.98;letter-spacing:-.028em;color:#fff;margin-top:26px;text-wrap:balance}
+.rylo-accent{display:inline-block;font-style:italic;background:linear-gradient(100deg,#2563EB 0%,#38BDF8 28%,#E0F2FE 46%,#38BDF8 62%,#2563EB 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rylo-sweep 5.5s ease-in-out infinite alternate;padding:0 .1em 0 .02em;margin-right:-.06em;}
+@keyframes rylo-sweep{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.rylo-lead{margin-top:24px;max-width:34em;font-size:clamp(1.05rem,.95rem + .45vw,1.28rem);line-height:1.55;color:#fff}
+.rylo-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:34px}
+.rylo-rating{text-align:left;display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px;padding:10px 20px 10px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px -24px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rylo-rating__g{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 0 22px -4px rgba(255,255,255,.35);flex-shrink:0}
+.rylo-rating__g svg{width:24px;height:24px}
+.rylo-rating__score{display:flex;flex-direction:column;gap:3px}
+.rylo-rating__top{display:flex;align-items:center;gap:8px}
+.rylo-rating__top strong{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.rylo-starrow{display:flex;gap:2px;color:#FBBF24;filter:drop-shadow(0 0 6px rgba(251,191,36,.45))}
+.rylo-starrow svg{width:15px;height:15px}
+.rylo-rating__lbl{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.9}
+.rylo-rating__div{width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,rgba(255,255,255,.22),transparent)}
+.rylo-rating__txt{display:flex;flex-direction:column;line-height:1.25}
+.rylo-rating__txt strong{font-size:1rem;font-weight:600;color:#fff}
+.rylo-rating__txt span{font-size:.82rem;color:var(--rylo-body)}
+.rylo-proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px;font-size:.88rem;color:#fff}
+.rylo-proof li{display:inline-flex;align-items:center;gap:8px}
+.rylo-proof svg{width:16px;height:16px;color:var(--rylo-glow);flex-shrink:0}
+.rylo-proof__sep{display:none}
+
+
+/* ---------- problem ---------- */
+.rylo-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.rylo-split__l{position:sticky;top:110px}
+.rylo-pains{display:grid;gap:14px;margin-top:28px}
+.rylo-pain{display:grid;grid-template-columns:36px 1fr;gap:16px;padding:20px;border-radius:18px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .4s,background-color .4s}
+.rylo-pain:hover{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(56,189,248,.25)}
+.rylo-pain__x{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#FCA5A5;background:rgba(248,113,113,.1);box-shadow:inset 0 0 0 1px rgba(248,113,113,.28)}
+.rylo-pain__x svg{width:16px;height:16px}
+.rylo-pain h3{font-size:1.02rem;font-weight:600;color:#fff;line-height:1.4}
+.rylo-pain p{margin-top:4px;color:var(--rylo-body);font-size:.97rem;line-height:1.6}
+.rylo-kicker{margin-top:28px;padding-left:18px;border-left:2px solid var(--rylo-glow);font-family:var(--rylo-serif);font-style:italic;font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem);line-height:1.25;color:#fff}
+
+/* ---------- pipeline ---------- */
+.rylo-pipe{--p:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.rylo-pipe__track{position:absolute;top:40px;left:12.5%;right:12.5%;height:2px;border-radius:2px;background:rgba(255,255,255,.08);pointer-events:none}
+.rylo-pipe__fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#2563EB,#38BDF8);transform-origin:left center;transform:scaleX(var(--p));box-shadow:0 0 12px rgba(56,189,248,.9),0 0 30px rgba(56,189,248,.5)}
+.rylo-pipe__head{position:absolute;top:50%;left:calc(var(--p) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E0F2FE;box-shadow:0 0 0 4px rgba(56,189,248,.25),0 0 20px #38BDF8,0 0 40px #38BDF8;opacity:calc(min(var(--p) * 20,1))}
+.rylo-step{position:relative;text-align:center}
+.rylo-step__node{position:relative;z-index:1;width:80px;height:80px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.7);background:radial-gradient(circle at 50% 30%,#0E1830,#070B15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 0 8px var(--rylo-bg);transition:color .6s,box-shadow .6s,transform .6s var(--rylo-ease)}
+.rylo-step__node svg{width:30px;height:30px}
+.rylo-step.is-lit .rylo-step__node{color:#E0F2FE;transform:scale(1.04);box-shadow:inset 0 0 0 1px rgba(56,189,248,.8),0 0 0 8px var(--rylo-bg),0 0 36px rgba(56,189,248,.6),inset 0 0 22px rgba(56,189,248,.35)}
+.rylo-step__card{margin-top:24px;padding:24px 20px;text-align:left;height:calc(100% - 104px)}
+.rylo-step__n{font-family:var(--rylo-serif);font-style:italic;font-size:1.5rem;line-height:1;color:var(--rylo-glow);transition:text-shadow .6s}
+.rylo-step.is-lit .rylo-step__n{text-shadow:0 0 18px rgba(56,189,248,.8)}
+.rylo-step__card h3{margin-top:12px}
+.rylo-step__card p{margin-top:8px;font-size:.95rem;line-height:1.6;color:var(--rylo-body)}
+
+/* ---------- compare ---------- */
+.rylo-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);align-items:stretch}
+.rylo-col{padding:clamp(24px,3vw,36px);border-radius:24px}
+.rylo-col--them{background:rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.rylo-col--us{background:linear-gradient(180deg,rgba(37,99,235,.16),rgba(56,189,248,.04));box-shadow:0 0 70px -20px rgba(56,189,248,.45)}
+.rylo-col__top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;margin-bottom:8px;border-bottom:1px solid var(--rylo-line)}
+.rylo-col__top h3{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);line-height:1.1}
+.rylo-col__badge{font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.rylo-col--them .rylo-col__badge{color:#FECACA;box-shadow:inset 0 0 0 1px rgba(248,113,113,.35)}
+.rylo-col--us .rylo-col__badge{color:#fff;background:linear-gradient(135deg,#2563EB,#38BDF8);box-shadow:0 0 18px rgba(56,189,248,.6)}
+.rylo-row{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:1rem;line-height:1.5}
+.rylo-row:last-child{border-bottom:0;padding-bottom:0}
+.rylo-row__ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.rylo-row__ic svg{width:14px;height:14px}
+.rylo-col--them .rylo-row{color:var(--rylo-body)}
+.rylo-col--them .rylo-row__ic{color:#FCA5A5;background:rgba(248,113,113,.1);box-shadow:inset 0 0 0 1px rgba(248,113,113,.3)}
+.rylo-col--us .rylo-row{color:#fff;font-weight:500}
+.rylo-col--us .rylo-row__ic{color:#fff;background:linear-gradient(135deg,#2563EB,#38BDF8);box-shadow:0 0 14px rgba(56,189,248,.6)}
+
+/* ---------- ROI ---------- */
+.rylo-roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.5vw,28px);align-items:stretch}
+.rylo-roi__in{padding:clamp(24px,3vw,40px);display:grid;gap:34px;align-content:center}
+.rylo-field__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rylo-field label{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.rylo-field output{font-family:var(--rylo-serif);font-size:clamp(1.8rem,1.4rem + 1.2vw,2.4rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.rylo-field__scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--rylo-body)}
+.rylo-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:6px 0 2px;background:transparent;cursor:pointer;--fill:50%}
+.rylo-range:focus{outline:none}
+.rylo-range:focus-visible{outline:2px solid var(--rylo-glow);outline-offset:2px;border-radius:8px}
+.rylo-range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#2563EB,#38BDF8) 0 0/var(--fill) 100% no-repeat,rgba(255,255,255,.12)}
+.rylo-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(56,189,248,.25),0 0 20px rgba(56,189,248,.9);transition:transform .2s}
+.rylo-range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.rylo-range::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.12)}
+.rylo-range::-moz-range-progress{height:6px;border-radius:99px;background:linear-gradient(90deg,#2563EB,#38BDF8)}
+.rylo-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(56,189,248,.25),0 0 20px rgba(56,189,248,.9)}
+.rylo-money{display:flex;align-items:center;margin-top:12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .3s}
+.rylo-money:focus-within{box-shadow:inset 0 0 0 1px var(--rylo-glow),0 0 24px -6px rgba(56,189,248,.7)}
+.rylo-money span{padding-left:18px;font-family:var(--rylo-serif);font-size:1.8rem;color:var(--rylo-glow)}
+.rylo-money input{flex:1;min-width:0;min-height:56px;padding:0 18px 0 6px;background:transparent;border:0;outline:0;color:#fff;font-family:var(--rylo-serif);font-size:1.8rem;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.rylo-money input::-webkit-outer-spin-button,.rylo-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rylo-roi__out{display:grid;gap:clamp(16px,2vw,20px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.rylo-out{padding:clamp(22px,2.6vw,32px);border-radius:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rylo-out__k{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.rylo-out__v{font-family:var(--rylo-serif);font-weight:400;font-size:clamp(2.3rem,1.6rem + 2.4vw,3.6rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rylo-out__s{font-size:.88rem;color:var(--rylo-body)}
+.rylo-out--win{grid-column:1/-1;background:linear-gradient(160deg,rgba(34,197,94,.22),rgba(34,197,94,.05) 60%);box-shadow:inset 0 0 0 1px rgba(74,222,128,.45),0 0 60px -14px rgba(34,197,94,.55)}
+.rylo-out--win .rylo-out__k{color:#BBF7D0}
+.rylo-out--win .rylo-out__v{color:#DCFCE7}
+.rylo-out--cost,.rylo-out--ret{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rylo-out--ret .rylo-out__v{color:var(--rylo-glow)}
+.rylo-cover{grid-column:1/-1;display:block;line-height:1.5;padding:18px 22px;border-radius:18px;background:rgba(37,99,235,.1);box-shadow:inset 0 0 0 1px rgba(56,189,248,.3);font-size:1.02rem;color:#fff}
+.rylo-cover strong{font-family:var(--rylo-serif);font-weight:400;font-size:1.7rem;color:var(--rylo-glow);line-height:1;padding:0 .12em}
+.rylo-note{margin-top:22px;font-size:.88rem;color:var(--rylo-body);text-align:center}
+
+/* ---------- billable ---------- */
+.rylo-cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.rylo-bcard{padding:clamp(26px,3vw,36px)}
+.rylo-bcard h3{margin-top:22px;font-family:var(--rylo-serif);font-weight:400;font-size:clamp(1.55rem,1.3rem + .8vw,1.95rem);line-height:1.1;letter-spacing:-.01em}
+.rylo-bcard p{margin-top:12px;color:var(--rylo-body);line-height:1.65}
+
+/* ---------- exclusive ---------- */
+.rylo-excl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.rylo-excl .rylo-body{margin-top:20px}
+.rylo-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rylo-tile{padding:24px}
+.rylo-tile h3{margin-top:18px;font-size:1.05rem}
+.rylo-tile p{margin-top:6px;font-size:.92rem;line-height:1.55;color:var(--rylo-body)}
+
+/* ---------- FAQ ---------- */
+.rylo-faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.rylo-faq__item{border-radius:18px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s,background-color .4s}
+.rylo-faq__item.is-open{background:rgba(37,99,235,.07);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 0 40px -16px rgba(56,189,248,.5)}
+.rylo-faq__item h3{margin:0}
+.rylo-faq__q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;text-align:left;font-size:1.06rem;font-weight:600;color:#fff;border-radius:18px}
+.rylo-faq__plus{position:relative;width:32px;height:32px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(56,189,248,.4);transition:transform .4s var(--rylo-ease),background-color .4s}
+.rylo-faq__plus::before,.rylo-faq__plus::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--rylo-glow);border-radius:2px}
+.rylo-faq__plus::after{transform:rotate(90deg);transition:transform .4s var(--rylo-ease)}
+.rylo-faq__q[aria-expanded="true"] .rylo-faq__plus{transform:rotate(180deg);background:rgba(56,189,248,.15)}
+.rylo-faq__q[aria-expanded="true"] .rylo-faq__plus::after{transform:rotate(0)}
+.rylo-faq__a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--rylo-ease),visibility 0s linear .45s}
+.rylo-faq__a.is-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--rylo-ease),visibility 0s}
+.rylo-faq__a > div{overflow:hidden}
+.rylo-faq__a p{padding:0 22px 22px;color:var(--rylo-body);line-height:1.7;max-width:68ch}
+
+/* ---------- final CTA ---------- */
+.rylo-final{position:relative;overflow:hidden;text-align:center;padding:clamp(48px,8vw,104px) clamp(22px,5vw,72px);border-radius:32px;background:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(37,99,235,.38),transparent 70%),radial-gradient(ellipse 60% 60% at 50% 120%,rgba(56,189,248,.22),transparent 70%),linear-gradient(180deg,#0A1122,#060A14);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 0 90px -20px rgba(56,189,248,.5),0 50px 120px -50px #000}
+.rylo-final::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000,transparent 75%);pointer-events:none;z-index:0}
+.rylo-final > *{position:relative;z-index:1}
+.rylo-final .rylo-h2{max-width:15em;margin-left:auto;margin-right:auto;font-size:clamp(2.3rem,1.2rem + 4vw,4.6rem)}
+.rylo-final .rylo-lead{margin:22px auto 0}
+.rylo-final .rylo-btn{margin-top:36px}
+.rylo-final__fine{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;font-size:.86rem;color:#fff}
+.rylo-final__fine span{display:inline-flex;align-items:center;gap:7px}
+.rylo-final__fine svg{width:14px;height:14px;color:var(--rylo-glow)}
+
+/* ---------- footer ---------- */
+.rylo-foot{position:relative;padding:56px 0 40px}
+.rylo-foot::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,92%);height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.45),transparent)}
+.rylo-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.rylo-foot__contact{display:flex;flex-wrap:wrap;gap:8px 26px}
+.rylo-foot__contact a,.rylo-foot__legal a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;transition:color .3s}
+.rylo-foot__contact a:hover,.rylo-foot__legal a:hover{color:var(--rylo-glow)}
+.rylo-foot__contact svg{width:16px;height:16px;color:var(--rylo-glow)}
+.rylo-foot__bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:28px;padding-top:20px;border-top:1px solid var(--rylo-line);font-size:.86rem;color:var(--rylo-body)}
+.rylo-foot__legal{display:flex;gap:22px}
+
+/* ---------- modal ---------- */
+.rylo-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--rylo-sans);color:#fff;line-height:1.5;opacity:0;transition:opacity .3s ease;-webkit-font-smoothing:antialiased}
+.rylo-modal[hidden]{display:none!important}
+.rylo-modal.is-open{opacity:1}
+.rylo-modal__backdrop{position:absolute;inset:0;background:rgba(2,4,9,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.rylo-modal__panel{position:relative;display:flex;flex-direction:column;width:min(880px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);border-radius:26px;background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(37,99,235,.28),transparent 70%),linear-gradient(180deg,#0B1222,#060A14);box-shadow:0 0 0 1px rgba(56,189,248,.4),0 0 70px -10px rgba(56,189,248,.45),0 50px 120px -30px #000;overflow:hidden;transform:translateY(18px) scale(.98);transition:transform .45s var(--rylo-ease)}
+.rylo-modal.is-open .rylo-modal__panel{transform:none}
+.rylo-modal__head{flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 20px 18px 28px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rylo-modal__k{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#38BDF8}
+.rylo-modal__title{margin:6px 0 0;font-family:var(--rylo-serif);font-weight:400;font-size:clamp(1.7rem,1.3rem + 1.2vw,2.3rem);line-height:1.05;letter-spacing:-.015em;color:#fff}
+.rylo-modal__title em{font-style:italic;color:#38BDF8}
+.rylo-modal__sub{margin:8px 0 0;font-size:.94rem;color:rgba(255,255,255,.85)}
+.rylo-modal__close{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:background-color .3s,border-color .3s,transform .3s}
+.rylo-modal__close:hover{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.6);transform:rotate(90deg)}
+.rylo-modal__close svg{width:18px;height:18px}
+.rylo-modal__body{position:relative;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px}
+.rylo-modal__embed{position:relative;min-height:620px;border-radius:16px;overflow:hidden}
+.rylo-modal__embed iframe{display:block;min-height:620px}
+.rylo-modal__loader{position:absolute;top:120px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:.9rem;color:#fff;pointer-events:none;transition:opacity .4s}
+.rylo-modal__loader i{width:38px;height:38px;border-radius:50%;border:2px solid rgba(56,189,248,.2);border-top-color:#38BDF8;box-shadow:0 0 20px rgba(56,189,248,.4);animation:rylo-spin .9s linear infinite}
+.rylo-modal.is-loaded .rylo-modal__loader{opacity:0}
+@keyframes rylo-spin{to{transform:rotate(360deg)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .rylo-split,.rylo-excl,.rylo-roi{grid-template-columns:minmax(0,1fr)}
+  .rylo-split__l{position:static}
+}
+@media (max-width:860px){
+  .rylo-pipe{grid-template-columns:1fr;gap:20px}
+  .rylo-pipe__track{top:40px;bottom:40px;left:39px;right:auto;width:2px;height:auto}
+  .rylo-pipe__fill{transform-origin:center top;transform:scaleY(var(--p))}
+  .rylo-pipe__head{top:calc(var(--p) * 100%);left:50%}
+  .rylo-step{display:grid;grid-template-columns:80px minmax(0,1fr);gap:18px;align-items:start;text-align:left}
+  .rylo-step__node{margin:0}
+  .rylo-step__card{margin-top:0;height:auto}
+  .rylo-compare,.rylo-cards3{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .rylo-nav__in{height:64px}
+  .rylo-brand{gap:10px}
+  .rylo-brand img{width:36px;height:36px}
+  .rylo-wordmark b{font-size:1rem}
+  .rylo-wordmark small{font-size:.45rem}
+  .rylo-hero{padding-top:96px}
+  .rylo-h1{margin-top:18px}
+  .rylo-lead{margin-top:18px}
+  .rylo-ctas{margin-top:26px;gap:6px 18px}
+  .rylo-ctas .rylo-btn{flex:1 1 100%}
+  .rylo-ctas .rylo-link{margin:0 auto}
+  .rylo-rating{margin-top:22px}
+  .rylo-proof{gap:10px 14px;font-size:.84rem}
+  .rylo-proof__sep{display:none}
+  .rylo-roi__out{grid-template-columns:minmax(0,1fr)}
+  .rylo-tiles{grid-template-columns:minmax(0,1fr)}
+    .rylo-faq__q{padding:16px 18px;font-size:1rem}
+  .rylo-faq__a p{padding:0 18px 20px}
+  .rylo-final{border-radius:24px}
+  .rylo-final .rylo-btn{width:100%}
+  .rylo-foot__bot{flex-direction:column;align-items:flex-start}
+  .rylo-modal{padding:0}
+  .rylo-modal__panel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}
+  .rylo-modal__head{padding:16px 14px 14px 20px;padding-top:max(16px,env(safe-area-inset-top))}
+  .rylo-modal__body{padding:8px 8px max(16px,env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .rylo-rating__div{display:none}
+  .rylo-rating{gap:12px;padding-right:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rylo-lp *,.rylo-lp *::before,.rylo-lp *::after,.rylo-modal *,.rylo-modal *::before,.rylo-modal *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rylo-js .rylo-reveal{opacity:1!important;transform:none!important}
+  .rylo-modal,.rylo-modal__panel{transition:none!important}
+}
+</style>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -1230,569 +346,545 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+<div class="rylo-lp" id="rylo-top">
+  <div class="rylo-bg" aria-hidden="true">
+    <div class="rylo-glow rylo-glow--1"></div>
+    <div class="rylo-glow rylo-glow--2"></div>
+    <div class="rylo-glow rylo-glow--5"></div>
+  </div>
 
-  <!-- ============================================================
-       NAVIGATION
-       ============================================================ -->
-  <header class="navbar" id="navbar">
-    <div class="container">
-
-      <!-- Logo LEFT -->
-      <a href="/" class="nav-left">
-        <img src="https://i.imgur.com/97muSNQ.jpeg" alt="Rylo Platforms logo" class="logo-img">
-        <span class="logo-text">Rylo Platforms</span>
+  <!-- ============ NAV ============ -->
+  <header class="rylo-nav">
+    <div class="rylo-wrap rylo-nav__in">
+      <a class="rylo-brand" href="#rylo-top" aria-label="Rylo Platforms home">
+        <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40" decoding="async">
+        <span class="rylo-wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
       </a>
-
-      <!-- Nav links + CTA RIGHT -->
-      <div class="nav-right">
-        <nav>
-          <ul class="nav-links">
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#why-rylo">Why Rylo</a></li>
-            <li><a href="#who-we-serve">Who We Serve</a></li>
-          </ul>
-        </nav>
-        <div class="nav-cta">
-          <a href="/book" data-booking class="btn-primary cta-button">Book a Call</a>
-        </div>
-      </div>
-
-      <!-- Hamburger (mobile) -->
-      <button class="hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile dropdown -->
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#how-it-works" class="mobile-link">How It Works</a>
-      <a href="#services" class="mobile-link">Services</a>
-      <a href="#why-rylo" class="mobile-link">Why Rylo</a>
-      <a href="#who-we-serve" class="mobile-link">Who We Serve</a>
-      <a href="/book" data-booking class="btn-primary cta-button" style="text-align:center; width:100%;">Book a Call</a>
+      <button type="button" class="rylo-btn rylo-btn--primary rylo-btn--sm" data-rylo-open>Get Pricing <span class="rylo-arrow" aria-hidden="true">→</span></button>
     </div>
   </header>
 
-  <!-- ============================================================
-       SECTION 1: HERO
-       ============================================================ -->
-  <section class="hero" id="hero">
-    <div class="hero-glow"></div>
-    <div class="container">
-
-      <div class="hero-content reveal">
-
-        <div class="stat-badge">
-          <span class="stat-number">&#10003;</span>
-          <span class="stat-label">Marketing for Home Improvement Contractors</span>
-        </div>
-
-        <h1>We Fill Your Calendar With <span class="booked-emphasis">Booked, Qualified Consultations</span></h1>
-
-        <p class="subheadline">
-          Rylo Platforms is a marketing agency for home improvement contractors. We run your ad campaigns, build your CRM pipeline and automations,
-          and our team qualifies homeowners before booking
-          <span class="booked-emphasis">consultations directly onto your calendar</span>.
-        </p>
-
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="floating-stat stat-1">
-          <span class="stat-num">Qualified</span>
-          homeowners only
-        </div>
-
-        <div class="appointment-card">
-          <div class="appointment-card-header">
-            <div class="status-dot"></div>
-            <span>Consultation Booked</span>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="rylo-hero" aria-labelledby="rylo-hero-h">
+      <div class="rylo-wrap rylo-hero__grid">
+        <div class="rylo-hero__copy">
+          <p class="rylo-pill rylo-reveal"><i aria-hidden="true"></i>For home remodeling contractors</p>
+          <h1 class="rylo-h1 rylo-reveal" id="rylo-hero-h" style="--d:.08s">
+            Booked <span class="rylo-accent">estimates</span> on your calendar. <em>Not leads in your inbox.</em>
+          </h1>
+          <p class="rylo-lead rylo-reveal" style="--d:.16s">You pay per booked estimate that actually shows up. No shared leads, no retainers, no paying for clicks.</p>
+          <div class="rylo-ctas rylo-reveal" style="--d:.24s">
+            <button type="button" class="rylo-btn rylo-btn--primary" data-rylo-open>Get Pricing <span class="rylo-arrow" aria-hidden="true">→</span></button>
+            <a class="rylo-link" href="#rylo-how"><span class="rylo-link__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><span class="rylo-link__t">See how it works</span></a>
           </div>
-          <div class="appointment-card-body">
-            <div class="appt-label">Homeowner</div>
-            <div class="appt-value">Michael &amp; Sarah Johnson</div>
-            <div class="appt-label">Date &amp; Time</div>
-            <div class="appt-value">Tuesday — 2:00 PM</div>
-            <div class="appt-label">Project</div>
-            <div class="appt-value">Kitchen Remodel — In-Home Estimate</div>
-            <div class="appointment-card-badge">Homeowner — Qualified</div>
+
+          <!-- GOOGLE RATING BADGE — keep these numbers matched to your live Google Business Profile. Edit "4.9" and "50+" below. -->
+          <div class="rylo-rating rylo-reveal" style="--d:.32s">
+            <span class="rylo-rating__g" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            </span>
+            <div class="rylo-rating__score">
+              <div class="rylo-rating__top">
+                <strong>4.9</strong>
+                <span class="rylo-starrow" role="img" aria-label="4.9 out of 5 stars on Google">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                </span>
+              </div>
+              <span class="rylo-rating__lbl">Google rating</span>
+            </div>
+            <span class="rylo-rating__div" aria-hidden="true"></span>
+            <p class="rylo-rating__txt"><strong>50+ home remodelers</strong><span>have worked with Rylo</span></p>
           </div>
-        </div>
 
-        <div class="floating-stat stat-2">
-          <span class="stat-num">Automated</span>
-          reminders
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 2: PROBLEM / SOLUTION
-       ============================================================ -->
-  <section class="problem-solution" id="problem-solution">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>Every Contractor Knows This Problem.</h2>
-      </div>
-
-      <div class="ps-grid">
-        <div class="ps-card old reveal">
-          <div class="ps-card-header">
-            <h3>The Old Way</h3>
-          </div>
-          <ul>
-            <li><span class="ps-icon">&times;</span><span>Paying for ads that never turn into real conversations</span></li>
-            <li><span class="ps-icon">&times;</span><span>Chasing homeowners who never call back</span></li>
-            <li><span class="ps-icon">&times;</span><span>Driving out to estimates with people who aren't ready to hire</span></li>
-            <li><span class="ps-icon">&times;</span><span>Spending evenings on follow-up instead of running jobs</span></li>
-            <li><span class="ps-icon">&times;</span><span>No system to track who's in your pipeline</span></li>
+          <ul class="rylo-proof rylo-reveal" style="--d:.4s">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Built exclusively for home remodelers</li>
+            <li class="rylo-proof__sep" aria-hidden="true"></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Pay per booked estimate</li>
+            <li class="rylo-proof__sep" aria-hidden="true"></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.4L20 16M20 20v-4h-4"/></svg>No-shows replaced</li>
           </ul>
         </div>
 
-        <div class="ps-card new reveal">
-          <div class="ps-card-header">
-            <h3>The Rylo Way</h3>
-          </div>
-          <ul>
-            <li><span class="ps-icon">&#10003;</span><span>A <span class="booked-emphasis">qualified consultation</span> lands on your calendar</span></li>
-            <li><span class="ps-icon">&#10003;</span><span>The homeowner has already shared their project, timeline, and budget</span></li>
-            <li><span class="ps-icon">&#10003;</span><span>Ad campaigns run under your brand, in your service area</span></li>
-            <li><span class="ps-icon">&#10003;</span><span>Your CRM and automations are built and managed for you</span></li>
-            <li><span class="ps-icon">&#10003;</span><span>Every inquiry gets a fast response — no one goes cold</span></li>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="rylo-sec" id="rylo-problem" aria-labelledby="rylo-problem-h">
+      <div class="rylo-wrap rylo-split">
+        <div class="rylo-split__l rylo-reveal">
+          <span class="rylo-eyebrow">The problem</span>
+          <h2 class="rylo-h2" id="rylo-problem-h">You didn't get into remodeling to <em>chase</em> people who were never going to hire you.</h2>
+        </div>
+        <div>
+          <p class="rylo-body rylo-reveal">Most of what gets sold to remodelers is built to move volume, not to put serious homeowners in front of you. Sound familiar?</p>
+          <ul class="rylo-pains">
+            <li class="rylo-pain rylo-reveal" style="--d:.05s"><span class="rylo-pain__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h3>Shared leads</h3><p>The same homeowner gets sold to you and three other contractors. Whoever dials fastest wins — or nobody does.</p></div></li>
+            <li class="rylo-pain rylo-reveal" style="--d:.1s"><span class="rylo-pain__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h3>Lead sites</h3><p>You pay for the form fill whether the homeowner ever picks up the phone or not.</p></div></li>
+            <li class="rylo-pain rylo-reveal" style="--d:.15s"><span class="rylo-pain__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h3>Price shoppers</h3><p>They want a number over the phone and three bids to beat you down with. Your time, their spreadsheet.</p></div></li>
+            <li class="rylo-pain rylo-reveal" style="--d:.2s"><span class="rylo-pain__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><h3>Feast-or-famine referrals</h3><p>Slammed one month, quiet the next. Hard to hire, schedule crews or grow on word of mouth alone.</p></div></li>
           </ul>
+          <p class="rylo-kicker rylo-reveal">Every hour you spend chasing is an hour you're not selling or building.</p>
         </div>
       </div>
+    </section>
 
-      <div class="ps-cta reveal">
-        <a href="#how-it-works" class="btn-primary btn-large">See How It Works</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 3: HOW IT WORKS
-       ============================================================ -->
-  <section class="how-it-works" id="how-it-works">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>How Rylo Works.</h2>
-      </div>
-      <p class="section-subheadline reveal">
-        Marketing, systems, and a qualification team working together to put
-        <span class="booked-emphasis">booked consultations</span> on your calendar.
-      </p>
-
-      <div class="steps-grid">
-        <div class="step-card reveal">
-          <div class="step-number">01</div>
-          <h3>We Launch Your Campaigns</h3>
-          <p>We build and manage ad campaigns for your business, under your brand, targeting homeowners in your service area who are planning a project.</p>
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="rylo-sec" id="rylo-how" aria-labelledby="rylo-how-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-head--center rylo-reveal">
+          <span class="rylo-eyebrow">How it works</span>
+          <h2 class="rylo-h2" id="rylo-how-h">From their feed to <em>your calendar</em> in four steps.</h2>
+          <p class="rylo-body">We run the entire front end of your sales process — the ads, the follow-up, the qualifying and the booking. You show up and give the estimate.</p>
         </div>
-
-        <div class="step-card reveal">
-          <div class="step-number">02</div>
-          <h3>We Build Your CRM &amp; Automations</h3>
-          <p>We set up your pipeline, instant responses, follow-up sequences, and appointment reminders so every inquiry is tracked and handled.</p>
-        </div>
-
-        <div class="step-card reveal">
-          <div class="step-number">03</div>
-          <h3>Our Team Qualifies Homeowners</h3>
-          <p>Our team talks with each homeowner who reaches out to confirm their project scope, timeline, budget, and that they own the property.</p>
-        </div>
-
-        <div class="step-card reveal">
-          <div class="step-number">04</div>
-          <h3>Consultations Land on Your Calendar</h3>
-          <p>Qualified homeowners are booked straight onto your calendar. You show up to the consultation and win the job.</p>
+        <div class="rylo-pipe" role="list">
+          <div class="rylo-pipe__track" aria-hidden="true"><span class="rylo-pipe__fill"></span><span class="rylo-pipe__head"></span></div>
+          <div role="listitem" class="rylo-step rylo-reveal">
+            <span class="rylo-step__node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+            <div class="rylo-card rylo-card--hover rylo-step__card"><span class="rylo-step__n">01</span><h3 class="rylo-h3">Targeted ads</h3><p>Meta ads aimed at homeowners in your service area with a real reason to remodel — dated kitchens, tired baths, worn-out floors.</p></div>
+          </div>
+          <div role="listitem" class="rylo-step rylo-reveal" style="--d:.1s">
+            <span class="rylo-step__node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span>
+            <div class="rylo-card rylo-card--hover rylo-step__card"><span class="rylo-step__n">02</span><h3 class="rylo-h3">Instant follow-up</h3><p>Every inquiry hears back within seconds, by text and call, while the project is still top of mind.</p></div>
+          </div>
+          <div role="listitem" class="rylo-step rylo-reveal" style="--d:.2s">
+            <span class="rylo-step__node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4M9 17h6"/></svg></span>
+            <div class="rylo-card rylo-card--hover rylo-step__card"><span class="rylo-step__n">03</span><h3 class="rylo-h3">Qualified</h3><p>We confirm budget, timeline and that the decision-makers will be there. If it's not a fit, it never reaches you.</p></div>
+          </div>
+          <div role="listitem" class="rylo-step rylo-reveal" style="--d:.3s">
+            <span class="rylo-step__node" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+            <div class="rylo-card rylo-card--hover rylo-step__card"><span class="rylo-step__n">04</span><h3 class="rylo-h3">Estimate booked</h3><p>The appointment lands on your calendar with the project notes attached. You walk in knowing what they want.</p></div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <p class="section-note reveal">Every market and trade is different — we'll discuss your service area on the call.</p>
-
-      <div class="section-cta reveal">
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 4: SERVICES
-       ============================================================ -->
-  <section class="ai-features" id="services">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>Not Just Another Ad Agency.<br>A Full Growth System for Your Business.</h2>
-      </div>
-      <p class="section-subheadline reveal">
-        Most agencies run ads and send you a report. Rylo Platforms handles the campaigns, the systems, and the follow-up — until the homeowner is a
-        <span class="booked-emphasis">booked consultation</span>.
-      </p>
-
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#128226;</div>
-          <h3>Ad Campaign Management</h3>
-          <p>Strategy, creative, targeting, and ongoing optimization for campaigns that reach homeowners in your area.</p>
+    <!-- ============ COMPARISON ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-vs-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-head--center rylo-reveal">
+          <span class="rylo-eyebrow">The difference</span>
+          <h2 class="rylo-h2" id="rylo-vs-h">Shared leads vs. <em>Rylo booked estimates</em>.</h2>
         </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#128202;</div>
-          <h3>CRM &amp; Pipeline Setup</h3>
-          <p>A clean pipeline built for your business so you can see every inquiry, consultation, and job in one place.</p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#8635;</div>
-          <h3>Automations &amp; Follow-Up</h3>
-          <p>Instant responses, follow-up sequences, and appointment reminders that keep homeowners engaged and showing up.</p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#10004;</div>
-          <h3>Homeowner Qualification</h3>
-          <p>Our team screens every homeowner for project fit, timeline, and budget before anything goes on your calendar.</p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#128197;</div>
-          <h3>Consultation Booking</h3>
-          <p>We book qualified consultations directly onto your calendar, with confirmations and reminders handled for you.</p>
-        </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icon">&#128274;</div>
-          <h3>Your Brand, Your Customers</h3>
-          <p>Campaigns run under your business name. Homeowners who reach out are your customers — we never sell or share their information.</p>
+        <div class="rylo-compare">
+          <div class="rylo-col rylo-col--them rylo-reveal">
+            <div class="rylo-col__top"><h3>Shared leads</h3><span class="rylo-col__badge">The old way</span></div>
+            <ul>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span><span class="rylo-sr">Shared leads: </span>Sold to multiple contractors</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Cold form fills</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>You chase them down</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Price shoppers collecting bids</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>You pay whether they answer or not</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>No-shows are your problem</span></li>
+            </ul>
+          </div>
+          <div class="rylo-col rylo-col--us rylo-card rylo-reveal" style="--d:.12s">
+            <div class="rylo-col__top"><h3>Rylo booked estimates</h3><span class="rylo-col__badge">Rylo</span></div>
+            <ul>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span class="rylo-sr">Rylo: </span>Exclusive to you</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Qualified on budget, timeline &amp; decision-maker</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Booked on your calendar for you</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Serious homeowners ready to talk scope</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Pay per booked estimate</span></li>
+              <li class="rylo-row"><span class="rylo-row__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>No-shows replaced</span></li>
+            </ul>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="section-cta reveal">
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 5: PLANS
-       ============================================================ -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <div class="pricing-content reveal">
-        <h2>A Plan Built Around Your Market.</h2>
-        <p class="pricing-sub">
-          Every trade and service area is different. We build a plan around your goals, capacity, and market — focused on one outcome:
-          <span class="booked-emphasis">booked, qualified consultations</span>.
-        </p>
-
-        <div class="price-tag">Custom Plans</div>
-        <div class="price-label">tailored to your trade and service area</div>
-        <p class="price-note">We'll walk through pricing and expected results on your strategy call.</p>
-
-        <ul class="included-list">
-          <li><span class="check">&#10003;</span> Ad campaign strategy and management</li>
-          <li><span class="check">&#10003;</span> CRM pipeline setup</li>
-          <li><span class="check">&#10003;</span> Automated follow-up and reminders</li>
-          <li><span class="check">&#10003;</span> Homeowner qualification by our team</li>
-          <li><span class="check">&#10003;</span> Consultations booked onto your calendar</li>
-          <li><span class="check">&#10003;</span> Clear reporting on results</li>
-        </ul>
-
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-      </div>
-
-      <div class="pricing-visual reveal">
-        <div class="pricing-mock-card">
-          <div class="mock-header">
-            <div class="bell-icon">&#128276;</div>
-            <div>
-              <div class="mock-title">Consultation Booked</div>
-              <div class="mock-time">Just now</div>
+    <!-- ============ ROI ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-roi-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-head--center rylo-reveal">
+          <span class="rylo-eyebrow">Run your numbers</span>
+          <h2 class="rylo-h2" id="rylo-roi-h">What could one booked estimate <em>be worth?</em></h2>
+          <p class="rylo-body">Move the sliders to match your business. Remodeling jobs are big tickets — it doesn't take many wins to pay for a lot of estimates.</p>
+        </div>
+        <div class="rylo-roi">
+          <div class="rylo-card rylo-roi__in rylo-reveal">
+            <div class="rylo-field">
+              <div class="rylo-field__top"><label for="rylo-roi-size">Average project size</label><output id="rylo-roi-size-out" for="rylo-roi-size">$25,000</output></div>
+              <input class="rylo-range" type="range" id="rylo-roi-size" min="5000" max="100000" step="1000" value="25000">
+              <div class="rylo-field__scale" aria-hidden="true"><span>$5K</span><span>$100K</span></div>
+            </div>
+            <div class="rylo-field">
+              <div class="rylo-field__top"><label for="rylo-roi-close">Close rate</label><output id="rylo-roi-close-out" for="rylo-roi-close">25%</output></div>
+              <input class="rylo-range" type="range" id="rylo-roi-close" min="10" max="60" step="1" value="25">
+              <div class="rylo-field__scale" aria-hidden="true"><span>10%</span><span>60%</span></div>
+            </div>
+            <div class="rylo-field">
+              <div class="rylo-field__top"><label for="rylo-roi-price">Price per booked estimate</label></div>
+              <div class="rylo-money"><span aria-hidden="true">$</span><input type="number" id="rylo-roi-price" min="1" step="1" value="150" inputmode="decimal"></div>
             </div>
           </div>
+          <div class="rylo-roi__out rylo-reveal" style="--d:.12s" aria-live="polite">
+            <div class="rylo-out rylo-out--win">
+              <span class="rylo-out__k">Revenue from 10 booked estimates</span>
+              <strong class="rylo-out__v" id="rylo-roi-rev">$62,500</strong>
+              <span class="rylo-out__s"><span id="rylo-roi-wins">2.5</span> jobs won at a <span id="rylo-roi-cr">25%</span> close rate</span>
+            </div>
+            <div class="rylo-out rylo-out--cost">
+              <span class="rylo-out__k">Cost of 10 booked estimates</span>
+              <strong class="rylo-out__v" id="rylo-roi-cost">$1,500</strong>
+              <span class="rylo-out__s">Our fee only</span>
+            </div>
+            <div class="rylo-out rylo-out--ret">
+              <span class="rylo-out__k">Return per $1</span>
+              <strong class="rylo-out__v" id="rylo-roi-ret">$41.67</strong>
+              <span class="rylo-out__s">Revenue ÷ estimate cost</span>
+            </div>
+            <p class="rylo-cover">One won job covers <strong id="rylo-roi-cover">166</strong> booked estimates.</p>
+          </div>
+        </div>
+        <p class="rylo-note rylo-reveal">Ad spend is paid directly to Meta and isn't included. Example only — results vary by market, close rate and project type.</p>
+      </div>
+    </section>
 
-          <div class="mock-row">
-            <span class="mock-label">Homeowner</span>
-            <span class="mock-value">Angela Martinez</span>
-          </div>
-          <div class="mock-row">
-            <span class="mock-label">Project</span>
-            <span class="mock-value">Roof Replacement</span>
-          </div>
-          <div class="mock-row">
-            <span class="mock-label">Time</span>
-            <span class="mock-value">Thursday, 10:30 AM</span>
-          </div>
-          <div class="mock-row">
-            <span class="mock-label">Type</span>
-            <span class="mock-value">In-Home Estimate</span>
-          </div>
+    <!-- ============ WHAT COUNTS ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-count-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-head--center rylo-reveal">
+          <span class="rylo-eyebrow">Fair billing</span>
+          <h2 class="rylo-h2" id="rylo-count-h">What counts as a <em>booked estimate?</em></h2>
+          <p class="rylo-body">One simple rule: if the estimate doesn't happen, you don't pay for it.</p>
+        </div>
+        <div class="rylo-cards3">
+          <article class="rylo-card rylo-card--hover rylo-bcard rylo-reveal">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+            <h3>Booked + shows up = <em>billable</em></h3>
+            <p>A qualified homeowner books a time on your calendar and is there when you arrive. That's the only thing we bill for.</p>
+          </article>
+          <article class="rylo-card rylo-card--hover rylo-bcard rylo-reveal" style="--d:.1s">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.4L20 16M20 20v-4h-4"/></svg></span>
+            <h3>No-show? <em>It's replaced.</em></h3>
+            <p>If the homeowner doesn't show, you don't eat the cost. We replace it with another booked estimate.</p>
+          </article>
+          <article class="rylo-card rylo-card--hover rylo-bcard rylo-reveal" style="--d:.2s">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>Only pay for estimates <em>that happen</em></h3>
+            <p>No retainers. No paying for clicks or impressions. Your ad spend goes straight to Meta, and our fee only applies to estimates that take place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <div class="mock-badge">
-            <span class="dot"></span>
-            Homeowner — Qualified
+    <!-- ============ EXCLUSIVE ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-excl-h">
+      <div class="rylo-wrap rylo-excl">
+        <div class="rylo-reveal">
+          <span class="rylo-eyebrow">Specialists, not generalists</span>
+          <h2 class="rylo-h2" id="rylo-excl-h">Built only for <em>home remodelers.</em></h2>
+          <p class="rylo-body">We work exclusively with home remodeling companies. Every ad, every follow-up script and every qualifying question is written for your industry — so homeowners hear from someone who knows the difference between a refresh and a gut job.</p>
+        </div>
+        <div class="rylo-tiles">
+          <div class="rylo-card rylo-card--hover rylo-tile rylo-reveal">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg></span>
+            <h3 class="rylo-h3">Kitchen &amp; bath</h3><p>Homeowners ready to replace the layout, not just the faucet.</p>
+          </div>
+          <div class="rylo-card rylo-card--hover rylo-tile rylo-reveal" style="--d:.08s">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+            <h3 class="rylo-h3">Full-home remodels</h3><p>Bigger scopes, longer timelines and qualifying that matches.</p>
+          </div>
+          <div class="rylo-card rylo-card--hover rylo-tile rylo-reveal" style="--d:.16s">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h9M12 3v6M3 15h18M12 15v6M16 9v6M21 9h-5"/></svg></span>
+            <h3 class="rylo-h3">Flooring</h3><p>Square footage, material and timing confirmed before you go.</p>
+          </div>
+          <div class="rylo-card rylo-card--hover rylo-tile rylo-reveal" style="--d:.24s">
+            <span class="rylo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M12 4v16M3.5 12h17M10 8v1M14 8v1M10 15v1M14 15v1"/></svg></span>
+            <h3 class="rylo-h3">Cabinets &amp; countertops</h3><p>Serious buyers who know what they want to change.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============================================================
-       SECTION 6: WHY RYLO
-       ============================================================ -->
-  <section class="performance" id="why-rylo">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>Why Contractors Choose Rylo</h2>
-      </div>
-      <p class="section-subheadline reveal">
-        A typical agency stops at the click. Rylo Platforms carries every inquiry all the way to a
-        <span class="booked-emphasis">booked consultation</span>.
-      </p>
-
-      <div class="comparison-table reveal">
-
-        <div class="comparison-col traditional">
-          <div class="comparison-col-header">Typical Marketing Agency</div>
-          <div class="comparison-rows">
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>Runs ads and sends a monthly report</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>You handle every follow-up yourself</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>No CRM or pipeline setup</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>Unqualified inquiries waste your time</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>Long-term contracts</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&times;</span><span>Hard to tell what's actually working</span></div>
+    <!-- ============ FAQ ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-faq-h">
+      <div class="rylo-wrap">
+        <div class="rylo-head rylo-head--center rylo-reveal">
+          <span class="rylo-eyebrow">FAQ</span>
+          <h2 class="rylo-h2" id="rylo-faq-h">Straight <em>answers.</em></h2>
+        </div>
+        <div class="rylo-faq">
+          <div class="rylo-faq__item rylo-reveal">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q1" aria-expanded="false" aria-controls="rylo-faq-a1">How is pricing set?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a1" role="region" aria-labelledby="rylo-faq-q1"><div><p>You pay a set price per booked estimate. That price depends on your market, the services you offer and your typical project size — we'll give you an exact number on your pricing call. No retainers, and no paying for clicks.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.04s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q2" aria-expanded="false" aria-controls="rylo-faq-a2">Who pays for ad spend?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a2" role="region" aria-labelledby="rylo-faq-q2"><div><p>You do — directly to Meta, on your own ad account. We don't mark it up or route it through us. Our fee is separate and is only charged per booked estimate.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.08s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q3" aria-expanded="false" aria-controls="rylo-faq-a3">Are there long-term contracts?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a3" role="region" aria-labelledby="rylo-faq-q3"><div><p>No retainers. Because we're paid per booked estimate, we only earn when we deliver — which keeps the incentives where they belong. We'll walk through the full terms on your call.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.12s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q4" aria-expanded="false" aria-controls="rylo-faq-a4">How fast do estimates start?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a4" role="region" aria-labelledby="rylo-faq-q4"><div><p>Once your ad account and calendar are connected, campaigns can go live quickly. How soon the first booked estimates land depends on your market and ad budget — we'll give you a realistic timeline for your area on the call.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.16s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q5" aria-expanded="false" aria-controls="rylo-faq-a5">Do you work in my area?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a5" role="region" aria-labelledby="rylo-faq-q5"><div><p>Likely, yes. On your pricing call we'll look at your service area, local demand and competition, and tell you honestly whether it's a good fit.</p></div></div>
+          </div>
+          <div class="rylo-faq__item rylo-reveal" style="--d:.2s">
+            <h3><button type="button" class="rylo-faq__q" id="rylo-faq-q6" aria-expanded="false" aria-controls="rylo-faq-a6">What do you need from me?<span class="rylo-faq__plus" aria-hidden="true"></span></button></h3>
+            <div class="rylo-faq__a" id="rylo-faq-a6" role="region" aria-labelledby="rylo-faq-q6"><div><p>Access to your Meta ad account (we can help you set one up), your calendar availability, your service area and project types, a handful of photos of past work — and for you to show up to the estimates we book.</p></div></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="comparison-col rylo">
-          <div class="comparison-col-header">Rylo Platforms</div>
-          <div class="comparison-rows">
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span>Ads, CRM, and qualification <strong>in one system</strong></span></div>
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span>Our team <strong>follows up and qualifies</strong> for you</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span>CRM pipeline and automations <strong>built for you</strong></span></div>
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span><span class="booked-emphasis">Booked, qualified consultations</span> on your calendar</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span>No long-term contracts</span></div>
-            <div class="comparison-row"><span class="comparison-icon">&#10003;</span><span>Clear reporting on consultations booked</span></div>
+    <!-- ============ FINAL CTA ============ -->
+    <section class="rylo-sec" aria-labelledby="rylo-final-h">
+      <div class="rylo-wrap">
+        <div class="rylo-final rylo-reveal">
+          <span class="rylo-eyebrow">Get your number</span>
+          <h2 class="rylo-h2" id="rylo-final-h">See what booked estimates <em>cost in your market.</em></h2>
+          <p class="rylo-lead">A short call. Straight pricing for your services, your area and your calendar.</p>
+          <button type="button" class="rylo-btn rylo-btn--primary rylo-btn--lg" data-rylo-open>Get Pricing <span class="rylo-arrow" aria-hidden="true">→</span></button>
+          <div class="rylo-final__fine">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No retainers</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pay per booked estimate</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No-shows replaced</span>
           </div>
         </div>
-
       </div>
+    </section>
+  </main>
 
-      <div class="section-cta reveal">
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 7: WHO WE SERVE
-       ============================================================ -->
-  <section class="testimonials" id="who-we-serve">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>Built for Home Improvement Contractors</h2>
-      </div>
-
-      <div class="testimonials-grid">
-        <div class="testimonial-card reveal">
-          <blockquote>Roof replacements, repairs, and storm restoration — consultations with homeowners who are ready for an inspection and estimate.</blockquote>
-          <div class="author">Roofing</div>
-          <div class="location">Residential roofing contractors</div>
-        </div>
-
-        <div class="testimonial-card reveal">
-          <blockquote>Kitchen, bath, and whole-home remodels — homeowners qualified on scope, timeline, and budget before the walkthrough.</blockquote>
-          <div class="author">Remodeling</div>
-          <div class="location">Kitchen, bath &amp; general remodelers</div>
-        </div>
-
-        <div class="testimonial-card reveal">
-          <blockquote>System replacements and installs — booked in-home consultations with homeowners planning an upgrade.</blockquote>
-          <div class="author">HVAC</div>
-          <div class="location">Heating &amp; cooling contractors</div>
-        </div>
-
-        <div class="testimonial-card reveal">
-          <blockquote>Windows, doors, siding, flooring, and exterior projects — consultations with homeowners ready to move forward.</blockquote>
-          <div class="author">Exteriors &amp; More</div>
-          <div class="location">Windows, siding, flooring &amp; more</div>
+  <!-- ============ FOOTER ============ -->
+  <footer class="rylo-foot">
+    <div class="rylo-wrap">
+      <div class="rylo-foot__in">
+        <a class="rylo-brand" href="#rylo-top" aria-label="Rylo Platforms home">
+          <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <span class="rylo-wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
+        </a>
+        <div class="rylo-foot__contact">
+          <a href="tel:+19255050350"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(925) 505-0350</a>
+          <a href="mailto:info@ryloplatforms.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>info@ryloplatforms.com</a>
         </div>
       </div>
-
-      <div class="section-cta reveal">
-        <a href="/book" data-booking class="btn-primary btn-large cta-button">Talk to Our Team</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SECTION 8: FINAL CTA
-       ============================================================ -->
-  <section class="final-cta">
-    <div class="container reveal">
-      <h2>Your Calendar Should Be Full of Qualified Consultations.</h2>
-      <p class="cta-sub">
-        Book a strategy call. We'll talk about your trade, your service area, and how Rylo Platforms books
-        <span class="booked-emphasis">qualified consultations</span> onto your calendar.
-      </p>
-      <a href="/book" data-booking class="btn-primary btn-large cta-button">Book a Call</a>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div class="footer-brand">
-          <a href="/" class="footer-logo">
-            <img src="https://i.imgur.com/97muSNQ.jpeg" alt="Rylo Platforms logo" class="logo-img" style="height:38px;">
-            <span class="logo-text">Rylo Platforms</span>
-          </a>
-          <p class="tagline">Booked, qualified consultations for home improvement contractors.</p>
-        </div>
-
-        <div class="footer-links">
-          <h4>Contact</h4>
-          <address class="footer-contact">
-            <strong>Rylo Platforms</strong><br>
-            7062 Kalmia Hills Ct, Dublin, CA 94568<br>
-            <a href="tel:+19255050350">+1 (925) 505-0350</a><br>
-            <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a>
-          </address>
-        </div>
-
-        <div class="footer-links">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="/book" data-booking>Book a Call</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms of Service</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-social">
-          <h4>Follow Us</h4>
-          <div class="social-links">
-            <a href="https://instagram.com/ryloplatforms.ai" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-            </a>
-            <a href="https://facebook.com/ryloplatforms" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        &copy; 2026 Rylo Platforms. All rights reserved. &middot; <a href="/privacy" style="color:var(--bluegray);">Privacy Policy</a> &middot; <a href="/terms" style="color:var(--bluegray);">Terms of Service</a>
+      <div class="rylo-foot__bot">
+        <p>© <span class="rylo-year">2026</span> Rylo Platforms. Booked estimates for home remodelers.</p>
+        <nav class="rylo-foot__legal" aria-label="Legal">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+        </nav>
       </div>
     </div>
   </footer>
 
-  <!-- ============================================================
-       STICKY BOTTOM BAR — appears after scrolling past hero
-       ============================================================ -->
-  <div class="sticky-bar" id="stickyBar">
-    <span class="sticky-bar-text">Your next job is one qualified consultation away.</span>
-    <a href="/book" data-booking class="btn-primary cta-button">Book a Call</a>
+  <!-- ============ BOOKING MODAL ============ -->
+  <div class="rylo-modal" id="rylo-modal" role="dialog" aria-modal="true" aria-labelledby="rylo-modal-title" hidden>
+    <div class="rylo-modal__backdrop" data-rylo-close></div>
+    <div class="rylo-modal__panel">
+      <div class="rylo-modal__head">
+        <div>
+          <span class="rylo-modal__k">Rylo Platforms</span>
+          <h2 class="rylo-modal__title" id="rylo-modal-title">Get your <em>pricing</em></h2>
+          <p class="rylo-modal__sub">Pick a time that works. We'll walk through pricing for your market.</p>
+        </div>
+        <button type="button" class="rylo-modal__close" data-rylo-close aria-label="Close booking window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="rylo-modal__body">
+        <div class="rylo-modal__embed">
+          <div class="rylo-modal__loader" aria-hidden="true"><i></i>Loading calendar…</div>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
 
+<script>
+(function () {
+  var root = document.querySelector('.rylo-lp');
+  if (!root || root.getAttribute('data-rylo-ready')) return;
+  root.setAttribute('data-rylo-ready', '1');
+  root.classList.add('rylo-js');
 
-  <!-- ============================================================
-       JAVASCRIPT
-       ============================================================ -->
-  <script>
-    /* -------------------------------------------------------
-       STICKY BAR — show only after hero section
-       ------------------------------------------------------- */
-    (function () {
-      var stickyBar = document.getElementById('stickyBar');
-      var hero      = document.getElementById('hero');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduce = !!(mq && mq.matches);
+  var yr = root.querySelector('.rylo-year');
+  if (yr) yr.textContent = new Date().getFullYear();
 
-      window.addEventListener('scroll', function () {
-        var heroBottom = hero.offsetTop + hero.offsetHeight;
-        if (window.scrollY > heroBottom) {
-          stickyBar.classList.add('visible');
-        } else {
-          stickyBar.classList.remove('visible');
-        }
-      }, { passive: true });
-    })();
-
-    /* -------------------------------------------------------
-       SCROLL REVEAL
-       ------------------------------------------------------- */
-    (function () {
-      var reveals = document.querySelectorAll('.reveal');
-
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-        reveals.forEach(function (el) { observer.observe(el); });
-      } else {
-        reveals.forEach(function (el) { el.classList.add('visible'); });
-      }
-    })();
-
-    /* -------------------------------------------------------
-       MOBILE HAMBURGER MENU
-       ------------------------------------------------------- */
-    (function () {
-      var hamburger  = document.getElementById('hamburger');
-      var mobileMenu = document.getElementById('mobile-menu');
-      var mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
-
-      hamburger.addEventListener('click', function () {
-        hamburger.classList.toggle('active');
-        mobileMenu.classList.toggle('active');
+  /* ---- reveal on scroll ---- */
+  var reveals = root.querySelectorAll('.rylo-reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
 
-      mobileLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          hamburger.classList.remove('active');
-          mobileMenu.classList.remove('active');
-        });
-      });
-    })();
+  /* ---- nav + pipeline on scroll ---- */
+  var nav = root.querySelector('.rylo-nav');
+  var pipe = root.querySelector('.rylo-pipe');
+  var steps = pipe ? pipe.querySelectorAll('.rylo-step') : [];
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (nav) nav.classList.toggle('is-scrolled', y > 12);
+    if (pipe) {
+      var r = pipe.getBoundingClientRect(), vh = window.innerHeight || 800;
+      var p = reduce ? 1 : (vh * 0.78 - r.top) / (r.height * 0.85);
+      p = Math.max(0, Math.min(1, p));
+      pipe.style.setProperty('--p', p.toFixed(4));
+      var n = steps.length;
+      for (var i = 0; i < n; i++) steps[i].classList.toggle('is-lit', p >= (i / (n - 1)) - 0.01);
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 
-    /* -------------------------------------------------------
-       SMOOTH SCROLL (anchor links)
-       ------------------------------------------------------- */
-    (function () {
-      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-        anchor.addEventListener('click', function (e) {
-          var targetId = this.getAttribute('href');
-          if (targetId === '#') return;
-          var target = document.querySelector(targetId);
-          if (target) {
-            e.preventDefault();
-            var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
-            window.scrollTo({ top: top, behavior: 'smooth' });
-          }
-        });
-      });
-    })();
-  </script>
+  /* ---- smooth in-page links ---- */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#rylo-"]') : null;
+    if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    var top = t.getBoundingClientRect().top + (window.pageYOffset || 0) - (t.id === 'rylo-top' ? 0 : 64);
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+  });
 
+  /* ---- FAQ ---- */
+  root.querySelectorAll('.rylo-faq__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.classList.toggle('is-open', !open);
+      var item = btn.closest('.rylo-faq__item');
+      if (item) item.classList.toggle('is-open', !open);
+    });
+  });
+
+  /* ---- ROI calculator ---- */
+  var $ = function (id) { return document.getElementById(id); };
+  var inSize = $('rylo-roi-size'), inClose = $('rylo-roi-close'), inPrice = $('rylo-roi-price');
+  function money(n, dec) {
+    return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+  }
+  function fill(el) {
+    var p = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.setProperty('--fill', p + '%');
+  }
+  function calc() {
+    if (!inSize || !inClose || !inPrice) return;
+    var S = parseFloat(inSize.value) || 0, C = (parseFloat(inClose.value) || 0) / 100, P = parseFloat(inPrice.value);
+    fill(inSize); fill(inClose);
+    $('rylo-roi-size-out').textContent = money(S);
+    $('rylo-roi-close-out').textContent = Math.round(C * 100) + '%';
+    var wins = 10 * C, rev = wins * S;
+    $('rylo-roi-rev').textContent = money(rev);
+    $('rylo-roi-wins').textContent = (Math.round(wins * 10) / 10).toString();
+    $('rylo-roi-cr').textContent = Math.round(C * 100) + '%';
+    if (!(P > 0)) {
+      $('rylo-roi-cost').textContent = '—'; $('rylo-roi-ret').textContent = '—'; $('rylo-roi-cover').textContent = '—';
+      return;
+    }
+    var cost = 10 * P;
+    $('rylo-roi-cost').textContent = money(cost, cost % 1 ? 2 : 0);
+    $('rylo-roi-ret').textContent = money(rev / cost, 2);
+    $('rylo-roi-cover').textContent = Math.floor(S / P).toLocaleString('en-US');
+  }
+  [inSize, inClose, inPrice].forEach(function (el) { if (el) el.addEventListener('input', calc); });
+  calc();
+
+  /* ---- booking modal ---- */
+  var modal = document.getElementById('rylo-modal');
+  if (!modal) return;
+  document.body.appendChild(modal); /* keep the modal above everything */
+  var panel = modal.querySelector('.rylo-modal__panel');
+  var embed = modal.querySelector('.rylo-modal__embed');
+  var closeBtn = modal.querySelector('.rylo-modal__close');
+  var loaded = false, lastFocus = null, hideTimer = null, saved = null;
+  var SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
+
+  function loadEmbed() {
+    if (loaded) return;
+    loaded = true;
+    embed.insertAdjacentHTML('beforeend', '<iframe src="https://api.leadconnectorhq.com/widget/booking/Zh1Qe6Bh8UEWPYElT5A0" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="Zh1Qe6Bh8UEWPYElT5A0_1796153483315" title="Book your Rylo Platforms pricing call"></iframe>');
+    var f = embed.querySelector('iframe');
+    if (f) f.addEventListener('load', function () { modal.classList.add('is-loaded'); });
+    if (!document.querySelector('script[src="' + SCRIPT + '"]')) {
+      var s = document.createElement('script');
+      s.src = SCRIPT; s.type = 'text/javascript'; s.async = true;
+      document.body.appendChild(s);
+    }
+  }
+  function lock() {
+    var de = document.documentElement, b = document.body;
+    var sw = window.innerWidth - de.clientWidth;
+    saved = { h: de.style.overflow, b: b.style.overflow, pr: b.style.paddingRight };
+    de.style.overflow = 'hidden'; b.style.overflow = 'hidden';
+    if (sw > 0) { b.style.paddingRight = sw + 'px'; if (nav) nav.style.paddingRight = sw + 'px'; }
+  }
+  function unlock() {
+    if (!saved) return;
+    document.documentElement.style.overflow = saved.h;
+    document.body.style.overflow = saved.b;
+    document.body.style.paddingRight = saved.pr;
+    if (nav) nav.style.paddingRight = '';
+    saved = null;
+  }
+  function openModal() {
+    if (!modal.hidden && modal.classList.contains('is-open')) return;
+    clearTimeout(hideTimer);
+    lastFocus = document.activeElement;
+    loadEmbed();
+    modal.hidden = false;
+    lock();
+    window.requestAnimationFrame(function () {
+      modal.classList.add('is-open');
+      try { closeBtn.focus({ preventScroll: true }); } catch (err) { closeBtn.focus(); }
+    });
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.classList.remove('is-open');
+    unlock();
+    hideTimer = setTimeout(function () { modal.hidden = true; }, reduce ? 0 : 320);
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) {} }
+  }
+
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-rylo-open]') : null;
+    if (!b) return;
+    e.preventDefault();
+    if (window.fbq) fbq('track', 'Contact');
+    openModal();
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal || (e.target.closest && e.target.closest('[data-rylo-close]'))) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = panel.querySelectorAll('button, [href], iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
   <!-- LeadConnector chat widget (the ONLY SMS opt-in on this page) -->
   <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b00e9d31ac0b6fa595ff42b"></script>
-
 </body>
 </html>
