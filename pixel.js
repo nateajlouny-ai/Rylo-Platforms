@@ -1,7 +1,7 @@
 /* =====================================================================
    Meta Pixel — the ONLY place the pixel is installed on this site.
    Every page loads this file once in <head>. It runs the official base
-   code, initialises pixel 28143673481975988 once and sends one PageView.
+   code, initialises pixel 1438247821148118 once and sends one PageView.
    Page-specific events (Contact on Get Pricing clicks, Schedule + Lead on
    /booked) live in those pages and call fbq() — they never re-init.
    ===================================================================== */
@@ -19,7 +19,7 @@
   s.parentNode.insertBefore(t,s)}(w, d,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
 
-  w.fbq('init', '28143673481975988');
+  w.fbq('init', '1438247821148118');
   w.fbq('track', 'PageView');
 
   /* Shared helper for event IDs (used by page-level events) */
