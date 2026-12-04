@@ -724,6 +724,20 @@
     hideTimer = setTimeout(function () { modal.hidden = true; }, reduce ? 0 : 320);
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
+  /* Booking complete: the GHL widget posts ["msgsndr-booking-complete", {...}] to this page
+     the moment a booking is saved. Its own redirect (window.top.location from a cross-origin
+     iframe) can be blocked by the browser, so fire Schedule + Lead here (same guard and eventIDs
+     as /booked, so nothing double counts) and then take the visitor to /booked ourselves. */
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d[0] !== 'msgsndr-booking-complete') return;
+    var f = embed.querySelector('iframe');
+    var fromWidget = (f && e.source === f.contentWindow) || /(^|\.)(leadconnectorhq\.com|msgsndr\.com)$/.test((e.origin || '').replace(/^https?:\/\//, ''));
+    if (!fromWidget) return;
+    if (typeof window.ryloTrackBooking === 'function') window.ryloTrackBooking();
+    setTimeout(function () { if (location.pathname !== '/booked') location.href = '/booked'; }, 1200);
+  });
+
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-open]');
     if (b) {

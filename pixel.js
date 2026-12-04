@@ -7,6 +7,8 @@
    ===================================================================== */
 (function (w, d) {
   if (w.__ryloPixelReady) return; // guard: never initialise twice
+  if (w.__ryloBreakingOut) return; // /booked loaded inside an iframe and is moving to the top window
+
   w.__ryloPixelReady = true;
 
   /* Official Meta Pixel base code */
@@ -29,5 +31,31 @@
       var r = Math.random() * 16 | 0;
       return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
     });
+  };
+
+  /* Schedule + Lead for a completed booking. The ONLY function that sends them.
+     Called from /booked and from the calendar host page when the GHL widget
+     posts "msgsndr-booking-complete". sessionStorage is shared by every
+     ryloplatforms.com page in the tab, so whichever runs first wins and the
+     other is a no-op for 30 minutes. One booking = one pair of eventIDs. */
+  var BOOKED_KEY = 'rylo_booked_fired_at', IDS_KEY = 'rylo_booked_event_ids', BOOKED_MS = 30 * 60 * 1000;
+  w.ryloTrackBooking = function () {
+    var now = Date.now(), ids = null;
+    try {
+      var last = parseInt(w.sessionStorage.getItem(BOOKED_KEY), 10);
+      if (last && now - last < BOOKED_MS) return false;
+      ids = JSON.parse(w.sessionStorage.getItem(IDS_KEY) || 'null');
+    } catch (e) {}
+    if (!ids || !ids.schedule || !ids.lead) {
+      var base = w.ryloEventId();
+      ids = { schedule: 'schedule-' + base, lead: 'lead-' + base };
+    }
+    try {
+      w.sessionStorage.setItem(BOOKED_KEY, String(now));
+      w.sessionStorage.setItem(IDS_KEY, JSON.stringify(ids));
+    } catch (e) {}
+    w.fbq('track', 'Schedule', {}, { eventID: ids.schedule });
+    w.fbq('track', 'Lead', {}, { eventID: ids.lead });
+    return true;
   };
 })(window, document);

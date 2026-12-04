@@ -37,6 +37,21 @@
 .done__foot a:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.check__circle,.check__tick{stroke-dashoffset:0!important}}
 </style>
+<script>
+/* Iframe break-out: if the GHL calendar loaded /booked inside its iframe,
+   send the top window here instead so the pixel runs in the main page.
+   Runs before /pixel.js so the framed copy fires nothing at all. */
+(function () {
+  try {
+    if (window.top !== window.self) {
+      window.__ryloBreakingOut = true;
+      window.top.location.href = '/booked' + window.location.search;
+    }
+  } catch (e) {
+    window.__ryloBreakingOut = false; // top not reachable: fire from here instead
+  }
+})();
+</script>
 <!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
 <script src="/pixel.js"></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438247821148118&ev=PageView&noscript=1"></noscript>
@@ -85,27 +100,18 @@
 </div>
 <script>var y=document.querySelector('.year');if(y)y.textContent=new Date().getFullYear();</script>
 <script>
-/* Schedule + Lead: fire once per booking. The ONLY place these events exist on the site.
-   - module flag stops a second run on this page load
-   - sessionStorage timestamp stops re-firing on refresh / back button for 30 minutes
-   - waits for window.fbq (from /pixel.js) before firing */
+/* Schedule + Lead: fire once per booking via window.ryloTrackBooking (in /pixel.js),
+   which holds the 30-minute sessionStorage guard and the shared eventIDs. */
 (function () {
-  if (window.__ryloBookedFired) return;
+  if (window.__ryloBreakingOut || window.__ryloBookedFired) return;
   window.__ryloBookedFired = true;
-  var KEY = 'rylo_booked_fired_at', WINDOW_MS = 30 * 60 * 1000;
-  try {
-    var last = parseInt(sessionStorage.getItem(KEY), 10);
-    if (last && Date.now() - last < WINDOW_MS) return;
-  } catch (e) {}
   var tries = 0;
   (function fire() {
-    if (typeof window.fbq !== 'function' || typeof window.ryloEventId !== 'function') {
+    if (typeof window.fbq !== 'function' || typeof window.ryloTrackBooking !== 'function') {
       if (++tries <= 50) setTimeout(fire, 100);
       return;
     }
-    try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-    window.fbq('track', 'Schedule', {}, { eventID: window.ryloEventId() });
-    window.fbq('track', 'Lead', {}, { eventID: window.ryloEventId() });
+    window.ryloTrackBooking();
   })();
 })();
 </script>
