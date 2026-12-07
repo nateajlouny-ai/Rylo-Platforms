@@ -21,6 +21,9 @@
   s.parentNode.insertBefore(t,s)}(w, d,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
 
+  /* /apply: no automatic events (Meta's SubscribedButtonClick on every tap) so the
+     page only ever sends PageView + its own Lead. Must run before init. */
+  if (/^\/apply\/?$/.test(w.location.pathname)) w.fbq('set', 'autoConfig', false, '1438247821148118');
   w.fbq('init', '1438247821148118');
   w.fbq('track', 'PageView');
 
