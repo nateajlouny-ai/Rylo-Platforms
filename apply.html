@@ -345,7 +345,8 @@ img{display:block;max-width:100%}
   var qualified = false;
   function showCalendar(p) {
     var id = qualified ? CAL_QUALIFIED : CAL_NOT_QUALIFIED;
-    var q = new URLSearchParams({ first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone, redirect: 'false' });
+    /* Prefill GHL's booking form: full_name -> Full Name, organization -> Company Name, plus email + phone */
+    var q = new URLSearchParams({ first_name: p.first_name, last_name: p.last_name, full_name: p.first_name + ' ' + p.last_name, email: p.email, phone: p.phone, organization: p.company_name, company_name: p.company_name, redirect: 'false' });
     var cal = document.getElementById('cal');
     var f = document.createElement('iframe');
     f.src = 'https://api.leadconnectorhq.com/widget/booking/' + id + '?' + q.toString();
