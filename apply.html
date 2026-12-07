@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>See if your area's still open — Rylo Platforms</title>
+<title>See If Your Area's Still Open — Rylo Platforms</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
@@ -11,71 +11,112 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://api.leadconnectorhq.com">
-<link rel="stylesheet" href="/rylo.css">
 <style>
-.ap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.ap__top{display:flex;justify-content:center;padding:22px 0 6px}
-.ap__top img{width:44px;height:44px;border-radius:50%;object-fit:cover;mix-blend-mode:screen}
-.ap__main{flex:1;padding:18px 0 40px}
-.ap__wrap{width:100%;max-width:560px;margin:0 auto;padding:0 18px}
-.ap__hero{text-align:center;margin:8px auto 26px;max-width:30em}
-.ap__h1{font-family:var(--sans);font-weight:800;font-size:clamp(2rem,1.4rem + 3vw,3rem);line-height:1.08;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.ap__sub{margin-top:14px;font-size:clamp(1rem,.95rem + .3vw,1.12rem);line-height:1.55;color:var(--body);text-wrap:pretty}
+:root{--dark:#05070D;--blue:#3B82F6;--blue-50:#EFF6FF;--blue-100:#DBEAFE;--blue-200:#BFDBFE;--ink:#0B1220;--text:#334155;--gray:#64748B;--line:#E2E8F0}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hl{color:var(--blue)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
 
-.qcard{position:relative;border-radius:20px;padding:26px 20px 24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 80px -40px rgba(0,0,0,.9);overflow:hidden}
-.prog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;min-height:22px}
-.prog__label{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.prog__bar{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.07)}
-.prog__fill{height:100%;width:25%;background:linear-gradient(90deg,#2563EB,#38BDF8);box-shadow:0 0 12px rgba(56,189,248,.7);transition:width .45s var(--ease)}
-.back{font-size:.88rem;color:var(--muted);padding:4px 2px;transition:color .2s}
-.back:hover{color:#fff}
+/* 1. Hero */
+.hero{background:var(--dark);color:#fff;text-align:center;padding:28px 0 64px}
+.hero__logo{width:48px;height:48px;margin:0 auto;border-radius:50%;object-fit:cover}
+.hero h1{max-width:880px;margin:36px auto 0;font-size:clamp(2rem,1.2rem + 3.6vw,3.6rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.hero__sub{max-width:640px;margin:20px auto 0;font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;color:#9CA3AF;text-wrap:pretty}
+.hero__video{max-width:760px;margin:32px auto 0;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.hero__video iframe{width:100%;height:100%;border:0;display:block}
+
+/* 2. Form card */
+.formsec{background:#F8FAFC;padding:0 0 72px}
+.card{position:relative;max-width:620px;margin:-28px auto 0;padding:32px 28px 30px;background:#fff;border:1px solid var(--blue-200);border-radius:16px;box-shadow:0 10px 30px -12px rgba(15,23,42,.18);scroll-margin-top:16px}
+.card__h{font-size:clamp(1.5rem,1.3rem + .8vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-align:center}
+.card__sub{margin-top:8px;text-align:center;color:var(--gray)}
+.prog{margin-top:26px}
+.prog__row{display:flex;align-items:center;justify-content:space-between;font-size:.86rem;font-weight:600;color:var(--gray)}
+.prog__track{margin-top:8px;height:6px;border-radius:3px;background:var(--blue-50);overflow:hidden}
+.prog__fill{height:100%;width:25%;background:var(--blue);border-radius:3px;transition:width .4s ease}
+.back{margin-top:16px;padding:4px 0;border:0;background:none;font-size:.9rem;color:var(--gray)}
+.back:hover{color:var(--ink)}
 .back[hidden]{display:none}
-
+.steps{margin-top:20px}
+.back:not([hidden]) + .steps{margin-top:8px}
 .step{display:none}
-.step.is-on{display:block;animation:stepIn .38s var(--ease) both}
+.step.is-on{display:block;animation:stepIn .32s ease both}
 .step.is-back{animation-name:stepBack}
-@keyframes stepIn{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
-@keyframes stepBack{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
+@keyframes stepIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.step.is-on{animation:none}.prog__fill{transition:none}}
-.q{font-size:clamp(1.22rem,1.1rem + .6vw,1.5rem);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;margin-bottom:18px;text-wrap:balance}
+.q{font-size:1.18rem;font-weight:700;line-height:1.35;color:var(--ink);text-align:center;margin-bottom:18px;text-wrap:balance}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:14px 18px;border-radius:14px;text-align:left;font-size:1.04rem;font-weight:600;color:#fff;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transition:background-color .2s,box-shadow .2s,transform .15s}
-.opt::after{content:"→";color:var(--glow);opacity:.55;transition:opacity .2s,transform .2s}
-.opt:hover{background:rgba(56,189,248,.08);box-shadow:inset 0 0 0 1px rgba(56,189,248,.55)}
-.opt:hover::after{opacity:1;transform:translateX(3px)}
-.opt:active{transform:scale(.985)}
-.opt.is-picked{background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1.5px #38BDF8}
+.opt{width:100%;min-height:56px;padding:14px 18px;border:1.5px solid var(--blue-200);border-radius:10px;background:#fff;font-size:1.02rem;font-weight:600;color:var(--ink);text-align:center;transition:background-color .15s,border-color .15s}
+.opt:hover,.opt.is-picked{background:var(--blue-50);border-color:var(--blue)}
+.opt:active{background:var(--blue-100)}
 
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f--full{grid-column:1/-1}
-.f label{font-size:.84rem;font-weight:600;color:var(--body)}
-.f input{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:0;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .2s,background-color .2s;-webkit-appearance:none;appearance:none}
-.f input::placeholder{color:rgba(255,255,255,.35)}
-.f input:focus{outline:none;background:rgba(56,189,248,.06);box-shadow:inset 0 0 0 1.5px #38BDF8}
-.f.is-bad input{box-shadow:inset 0 0 0 1.5px #F87171}
-.f__err{display:none;font-size:.8rem;color:#FCA5A5}
+.f label{font-size:.86rem;font-weight:600;color:var(--ink)}
+.f input{width:100%;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:#fff;transition:border-color .15s;-webkit-appearance:none;appearance:none}
+.f input::placeholder{color:#94A3B8}
+.f input:focus{outline:none;border-color:var(--blue)}
+.f.is-bad input{border-color:#DC2626}
+.f__err{display:none;font-size:.8rem;color:#DC2626}
 .f.is-bad .f__err{display:block}
-.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.8rem;line-height:1.5;color:var(--muted);cursor:pointer}
-.consent input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0;accent-color:#38BDF8;cursor:pointer}
-.submit{width:100%;margin-top:20px}
-.submit[disabled]{opacity:.7;cursor:default}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.8rem;line-height:1.5;color:var(--gray);cursor:pointer}
+.consent input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border:0;border-radius:10px;font-size:1.05rem;font-weight:700;text-decoration:none;transition:background-color .15s}
+.btn--blue{width:100%;margin-top:20px;background:var(--blue);color:#fff}
+.btn--blue:hover{background:#2563EB}
+.btn--blue[disabled]{opacity:.7;cursor:default}
+.btn--black{background:#0B0B0F;color:#fff}
+.btn--black:hover{background:#262630}
 
-.done__h{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-align:center;color:#fff;text-wrap:balance}
-.cal{margin-top:20px;border-radius:16px;overflow:hidden;background:#fff;min-height:620px}
+.done__h{font-size:clamp(1.3rem,1.15rem + .7vw,1.65rem);font-weight:800;line-height:1.25;letter-spacing:-.015em;color:var(--ink);text-align:center;text-wrap:balance}
+.cal{margin-top:18px;min-height:620px}
 .cal iframe{display:block;width:100%;min-height:620px;border:0}
-.cal__note{margin-top:16px;text-align:center;font-size:.9rem;line-height:1.5;color:var(--muted)}
-.ap.is-done .ap__wrap{max-width:760px}
-.ap.is-done .ap__hero{display:none}
+.cal__note{margin-top:14px;text-align:center;font-size:.9rem;line-height:1.5;color:var(--gray)}
 
-.ap__foot{padding:20px 0 calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:.8rem;color:var(--muted)}
-.ap__foot a{margin:0 9px;transition:color .2s}
-.ap__foot a:hover{color:#fff}
+/* 3. What you get */
+.get{padding:80px 0 72px;background:#fff}
+.sec__h{font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem);font-weight:800;line-height:1.15;letter-spacing:-.025em;color:var(--ink);text-align:center}
+.list{max-width:700px;margin:40px auto 0;display:grid;gap:26px}
+.item{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.tick{width:32px;height:32px;border-radius:50%;background:var(--blue-100);display:grid;place-items:center;color:var(--blue)}
+.tick svg{width:16px;height:16px}
+.item h3{font-size:1.1rem;font-weight:700;line-height:1.35;color:var(--ink)}
+.item p{margin-top:4px;line-height:1.6}
+.get__cta{margin-top:44px;text-align:center}
 
-@media (max-width:520px){
+/* 4. FAQ */
+.faq{padding:24px 0 80px;background:#fff}
+.faq__list{max-width:700px;margin:36px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 2px;font-weight:700;font-size:1.04rem;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex-shrink:0;font-size:1.5rem;font-weight:400;line-height:1;color:var(--gray)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 2px 20px;line-height:1.65}
+
+/* 5. Footer */
+.foot{padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:#94A3B8}
+.foot a{margin:0 10px;text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:560px){
+  .hero{padding:22px 0 56px}
+  .hero h1{margin-top:28px}
+  .wrap{padding:0 16px}
+  .card{padding:26px 16px 22px;border-radius:14px}
   .fields{grid-template-columns:1fr}
-  .qcard{padding:24px 16px 20px;border-radius:18px}
-  .ap.is-done .ap__wrap{padding:0 10px}
+  .get{padding:64px 0 56px}
+  .btn--black{width:100%}
 }
 </style>
 <!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
@@ -83,84 +124,121 @@
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438247821148118&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
-<div class="page ap" id="ap">
-  <div class="bg" aria-hidden="true"><div class="glow glow--1"></div><div class="glow glow--2"></div></div>
 
-  <header class="ap__top">
-    <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="Rylo Platforms" width="44" height="44">
-  </header>
+<header class="hero">
+  <div class="wrap">
+    <img class="hero__logo" src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="Rylo Platforms" width="48" height="48">
+    <h1>Get <span class="hl">Qualified Homeowners</span> Booked On Your Calendar Every Week. <span class="hl">Exclusive</span> To Your Company.</h1>
+    <p class="hero__sub">We only work with interior remodeling companies, and only one company per area. Answer a few quick questions to see if yours is still open.</p>
+    <!-- VIDEO_URL slot (hidden for now). To add a video: paste the embed URL into src and delete the "hidden" attribute.
+    <div class="hero__video" hidden><iframe src="VIDEO_URL" title="Rylo Platforms" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    -->
+  </div>
+</header>
 
-  <main class="ap__main">
-    <div class="ap__wrap">
-      <div class="ap__hero">
-        <h1 class="ap__h1">See if your area's still open.</h1>
-        <p class="ap__sub">We work with one interior remodeling company per area. Answer 3 quick questions to see if we're a fit.</p>
-      </div>
+<main>
+  <section class="formsec">
+    <div class="wrap">
+      <div class="card" id="card">
+        <div id="quiz">
+          <h2 class="card__h">See If Your Area's <span class="hl">Still Open</span></h2>
+          <p class="card__sub">Answer a few quick questions to book your call.</p>
 
-      <div class="qcard" id="quiz">
-        <div class="prog__bar" aria-hidden="true"><div class="prog__fill" id="progFill"></div></div>
-        <div class="prog">
-          <span class="prog__label" id="progLabel" aria-live="polite">Step 1 of 4</span>
+          <div class="prog">
+            <div class="prog__row"><span id="progLabel" aria-live="polite">Step 1 of 4</span><span id="progPct">25%</span></div>
+            <div class="prog__track" aria-hidden="true"><div class="prog__fill" id="progFill"></div></div>
+          </div>
           <button type="button" class="back" id="back" hidden>← Back</button>
+
+          <div class="steps">
+            <section class="step is-on" data-step="1" data-key="work_type">
+              <h3 class="q">What kind of work do you mostly do?</h3>
+              <div class="opts">
+                <button type="button" class="opt">Kitchen &amp; Bath</button>
+                <button type="button" class="opt">Full Remodels</button>
+                <button type="button" class="opt">Flooring</button>
+                <button type="button" class="opt">Cabinets</button>
+                <button type="button" class="opt">Other</button>
+              </div>
+            </section>
+
+            <section class="step" data-step="2" data-key="monthly_jobs">
+              <h3 class="q">About how many jobs do you do a month?</h3>
+              <div class="opts">
+                <button type="button" class="opt">1-3</button>
+                <button type="button" class="opt">4-8</button>
+                <button type="button" class="opt">9-15</button>
+                <button type="button" class="opt">15+</button>
+              </div>
+            </section>
+
+            <section class="step" data-step="3" data-key="able_to_invest">
+              <h3 class="q">If it's a fit, are you able to invest in growing your company with paid ads and booked estimates?</h3>
+              <div class="opts">
+                <button type="button" class="opt">Yes, ready</button>
+                <button type="button" class="opt">Yes, with a payment plan</button>
+                <button type="button" class="opt">Not right now</button>
+              </div>
+            </section>
+
+            <section class="step" data-step="4">
+              <h3 class="q">Where should we send your info?</h3>
+              <form id="form" novalidate>
+                <div class="fields">
+                  <div class="f"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required><span class="f__err">Enter your first name</span></div>
+                  <div class="f"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required><span class="f__err">Enter your last name</span></div>
+                  <div class="f f--full"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" required><span class="f__err">Enter a valid 10-digit mobile number</span></div>
+                  <div class="f f--full"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required><span class="f__err">Enter a valid email</span></div>
+                  <div class="f f--full"><label for="company_name">Company name</label><input id="company_name" name="company_name" autocomplete="organization" required><span class="f__err">Enter your company name</span></div>
+                  <div class="f f--full"><label for="city">City / Service area</label><input id="city" name="city" autocomplete="address-level2" required><span class="f__err">Enter your city or service area</span></div>
+                </div>
+                <label class="consent"><input type="checkbox" id="sms_consent" name="sms_consent"><span>By checking this box, I agree to receive text messages from Rylo Platforms about my inquiry and appointment. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span></label>
+                <button type="submit" class="btn btn--blue" id="submit">See if I qualify</button>
+              </form>
+            </section>
+          </div>
         </div>
 
-        <section class="step is-on" data-step="1" data-key="work_type">
-          <h2 class="q">What kind of work do you mostly do?</h2>
-          <div class="opts">
-            <button type="button" class="opt">Kitchen &amp; Bath</button>
-            <button type="button" class="opt">Full Remodels</button>
-            <button type="button" class="opt">Flooring</button>
-            <button type="button" class="opt">Cabinets</button>
-            <button type="button" class="opt">Other</button>
-          </div>
-        </section>
-
-        <section class="step" data-step="2" data-key="monthly_jobs">
-          <h2 class="q">About how many jobs do you do a month?</h2>
-          <div class="opts">
-            <button type="button" class="opt">1-3</button>
-            <button type="button" class="opt">4-8</button>
-            <button type="button" class="opt">9-15</button>
-            <button type="button" class="opt">15+</button>
-          </div>
-        </section>
-
-        <section class="step" data-step="3" data-key="able_to_invest">
-          <h2 class="q">If it's a fit, are you able to invest in growing your company with paid ads and booked estimates?</h2>
-          <div class="opts">
-            <button type="button" class="opt">Yes, ready</button>
-            <button type="button" class="opt">Yes, with a payment plan</button>
-            <button type="button" class="opt">Not right now</button>
-          </div>
-        </section>
-
-        <section class="step" data-step="4">
-          <h2 class="q">Where should we send your info?</h2>
-          <form id="form" novalidate>
-            <div class="fields">
-              <div class="f"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required><span class="f__err">Enter your first name</span></div>
-              <div class="f"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required><span class="f__err">Enter your last name</span></div>
-              <div class="f f--full"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" required><span class="f__err">Enter a valid 10-digit mobile number</span></div>
-              <div class="f f--full"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required><span class="f__err">Enter a valid email</span></div>
-              <div class="f f--full"><label for="company_name">Company name</label><input id="company_name" name="company_name" autocomplete="organization" required><span class="f__err">Enter your company name</span></div>
-              <div class="f f--full"><label for="city">City / Service area</label><input id="city" name="city" autocomplete="address-level2" required><span class="f__err">Enter your city or service area</span></div>
-            </div>
-            <label class="consent"><input type="checkbox" id="sms_consent" name="sms_consent"><span>By checking this box, I agree to receive text messages from Rylo Platforms about my inquiry and appointment. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span></label>
-            <button type="submit" class="btn btn--primary btn--lg submit" id="submit">See if I qualify</button>
-          </form>
-        </section>
-      </div>
-
-      <div id="done" hidden>
-        <h2 class="done__h" id="doneH">You're all set. Grab a time below.</h2>
-        <div class="cal" id="cal"></div>
-        <p class="cal__note">Can't pick a time right now? No problem, someone from our team will reach out shortly.</p>
+        <div id="done" hidden>
+          <h2 class="done__h" id="doneH">You're all set. Grab a time below.</h2>
+          <div class="cal" id="cal"></div>
+          <p class="cal__note">Can't pick a time right now? No problem, someone from our team will reach out shortly.</p>
+        </div>
       </div>
     </div>
-  </main>
+  </section>
 
-  <footer class="ap__foot"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></footer>
-</div>
+  <section class="get">
+    <div class="wrap">
+      <h2 class="sec__h">What exactly will you get?</h2>
+      <ul class="list">
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Exclusive homeowners</h3><p>Every homeowner we book is yours. We never sell or share them with other contractors.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Ads built around your company</h3><p>Your real projects, your name, your services. Not generic stock ads every other remodeler runs.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Instant follow-up</h3><p>Every new homeowner gets a text right away and a call within minutes, before they call anyone else.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Double qualification</h3><p>Homeowners answer qualifying questions, then our team confirms project, timeline, budget and homeownership before anything hits your calendar.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Booked straight onto your calendar</h3><p>With the homeowner's details sent to you and automatic reminders so they show up.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Missed appointments get followed up</h3><p>If someone doesn't show, our system follows up to get them rebooked.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>Tracking you can see</h3><p>Know where every booked estimate came from. No guessing.</p></div></li>
+        <li class="item"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><div><h3>You own the system</h3><p>The CRM and automations we build are yours to keep.</p></div></li>
+      </ul>
+      <div class="get__cta"><a class="btn btn--black" href="#card" data-to-form>See If Your Area's Open →</a></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2 class="sec__h">Questions</h2>
+      <div class="faq__list">
+        <details><summary>Are the homeowners shared with other contractors?</summary><p>No. Every homeowner we book is exclusive to your company.</p></details>
+        <details><summary>Who is this for?</summary><p>Established interior remodeling companies: kitchens, baths, flooring, cabinets and full remodels.</p></details>
+        <details><summary>What happens on the call?</summary><p>We look at your area, your goals and how many estimates you want, and see if it's a fit.</p></details>
+        <details><summary>Do you work with more than one company in my area?</summary><p>No. Once we partner with a company in an area, we stop marketing to other remodelers there.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><span>© Rylo Platforms</span></footer>
 
 <script>
 (function () {
@@ -183,7 +261,7 @@
   /* Steps */
   var answers = {}, cur = 1, TOTAL = 4;
   var steps = document.querySelectorAll('.step'), back = document.getElementById('back');
-  var fill = document.getElementById('progFill'), label = document.getElementById('progLabel');
+  var fill = document.getElementById('progFill'), label = document.getElementById('progLabel'), pct = document.getElementById('progPct');
   function show(n, dir) {
     cur = n;
     steps.forEach(function (s) {
@@ -193,6 +271,7 @@
     });
     fill.style.width = (n / TOTAL * 100) + '%';
     label.textContent = 'Step ' + n + ' of ' + TOTAL;
+    pct.textContent = Math.round(n / TOTAL * 100) + '%';
     back.hidden = n < 2;
     if (n === TOTAL) setTimeout(function () { var f = document.getElementById('first_name'); if (f && window.matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true }); }, 50);
   }
@@ -269,8 +348,7 @@
     document.getElementById('doneH').textContent = "You're all set, " + p.first_name + '. Grab a time below.';
     document.getElementById('quiz').hidden = true;
     document.getElementById('done').hidden = false;
-    document.getElementById('ap').classList.add('is-done');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.getElementById('card').scrollIntoView({ block: 'start' });
 
     /* GHL's own redirect is switched off (redirect=false) so it can never load inside the
        iframe or go to the wrong page. When the widget reports a booking, move THIS window. */
@@ -280,6 +358,15 @@
       location.href = qualified ? '/booked' : '/thank-you';
     });
   }
+
+  /* "See If Your Area's Open" button: smooth-scroll back to the form card */
+  document.querySelectorAll('[data-to-form]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
 
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
