@@ -406,6 +406,7 @@ img{display:block;max-width:100%}
       page_url: attr.page_url || location.href
     };
     send(p);
+    ss('rylo_first_name', p.first_name); /* shown on /booked and /thank-you */
     if (qualified) fireLead(); /* not qualified: no pixel events at all */
     showCalendar(p);
   });

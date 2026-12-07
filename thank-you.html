@@ -2,45 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>You're Booked — Rylo Platforms</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/rylo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-.done{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.done__top{padding:24px 0}
-.done__main{flex:1;display:flex;align-items:center;padding:24px 0 72px}
-.done__main::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(125,211,252,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.055) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 10%,transparent 75%);pointer-events:none}
-.done__card{max-width:640px;margin:0 auto;text-align:center}
-.check{position:relative;width:112px;height:112px;margin:0 auto 36px}
-.check__ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(56,189,248,.5);animation:ring 2.8s ease-out infinite}
-@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
-.check__core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.32),rgba(37,99,235,.16) 55%,rgba(5,7,13,.6));box-shadow:inset 0 0 0 1px rgba(56,189,248,.7),0 0 60px rgba(56,189,248,.5),inset 0 0 30px rgba(56,189,248,.3)}
-.check svg{width:56%;height:56%;overflow:visible}
-.check__circle{stroke-dasharray:152;stroke-dashoffset:152;animation:draw 1s var(--ease) .2s forwards}
-.check__tick{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s var(--ease) 1s forwards;filter:drop-shadow(0 0 6px #38BDF8)}
-@keyframes draw{to{stroke-dashoffset:0}}
-.done .h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,4.8rem);margin-top:20px}
-.done .lead{margin:22px auto 0;max-width:30em}
-.done__info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
-.done__info span,.done__info a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;font-size:.92rem;color:var(--body);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .3s,color .3s}
-.done__info a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.6)}
-.done__info svg{width:16px;height:16px;color:var(--glow)}
-.done__home{margin-top:28px}
-.done__foot{padding:24px 0;font-size:.84rem;color:var(--muted);text-align:center}
-.done__foot a{margin:0 10px;transition:color .3s}
-.done__foot a:hover{color:#fff}
-@media (prefers-reduced-motion:reduce){.check__circle,.check__tick{stroke-dashoffset:0!important}}
+:root{--dark:#05070D;--blue:#3B82F6;--blue-50:#EFF6FF;--blue-100:#DBEAFE;--blue-200:#BFDBFE;--ink:#0B1220;--text:#334155;--gray:#64748B;--line:#E2E8F0}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol{margin:0;padding:0}
+ol{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hl{color:var(--blue)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+/* Dark-to-light fade (identical to /apply) */
+.hero{--fade:210px;color:#fff;text-align:center;padding:20px 0 140px;background:linear-gradient(180deg,#05070D 0,#05070D calc(100% - var(--fade) + var(--fade) * 0.00),#07090F calc(100% - var(--fade) + var(--fade) * 0.10),#0C0E14 calc(100% - var(--fade) + var(--fade) * 0.20),#14161C calc(100% - var(--fade) + var(--fade) * 0.30),#1E2026 calc(100% - var(--fade) + var(--fade) * 0.40),#2B2D32 calc(100% - var(--fade) + var(--fade) * 0.50),#393B41 calc(100% - var(--fade) + var(--fade) * 0.60),#494B50 calc(100% - var(--fade) + var(--fade) * 0.70),#5B5D61 calc(100% - var(--fade) + var(--fade) * 0.80),#6C6E73 calc(100% - var(--fade) + var(--fade) * 0.90),#7E8084 calc(100% - var(--fade) + var(--fade) * 1.00))}
+.hero__logo{width:48px;height:48px;margin:0 auto;border-radius:50%;object-fit:cover}
+.hero h1{max-width:880px;margin:22px auto 0;font-size:clamp(2rem,1.2rem + 3vw,3.1rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.hero__sub{max-width:640px;margin:16px auto 0;font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;color:#9CA3AF;text-wrap:pretty}
+.formsec{--fade:210px;display:flow-root;padding:0 0 72px;background:linear-gradient(180deg,#7E8084 calc(var(--fade) * 0.00),#919396 calc(var(--fade) * 0.10),#A2A4A8 calc(var(--fade) * 0.20),#B4B6B9 calc(var(--fade) * 0.30),#C4C6C8 calc(var(--fade) * 0.40),#D2D4D7 calc(var(--fade) * 0.50),#DFE1E3 calc(var(--fade) * 0.60),#E9EBED calc(var(--fade) * 0.70),#F1F3F5 calc(var(--fade) * 0.80),#F6F8FA calc(var(--fade) * 0.90),#F8FAFC calc(var(--fade) * 1.00),#F8FAFC 100%)}
+.card{position:relative;max-width:620px;margin:-72px auto 0;padding:32px 28px 30px;background:#fff;border:1px solid var(--blue-200);border-radius:16px;box-shadow:0 10px 30px -12px rgba(15,23,42,.18);scroll-margin-top:16px}
+.card__h{font-size:clamp(1.5rem,1.3rem + .8vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border:0;border-radius:10px;font-size:1.05rem;font-weight:700;text-decoration:none;transition:background-color .15s}
+.btn--blue{width:100%;margin-top:20px;background:var(--blue);color:#fff}
+.btn--blue:hover{background:#2563EB}
+.foot{padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:#94A3B8}
+.foot a{margin:0 10px;text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+.steps{margin-top:24px;display:grid;gap:22px}
+.st{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.st__n{width:34px;height:34px;border-radius:50%;background:var(--blue-100);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.st h3{font-size:1.06rem;font-weight:700;line-height:1.35;color:var(--ink);margin:5px 0 0}
+.st p{margin-top:4px;line-height:1.6}
+.st .btn--blue{width:auto;margin-top:12px;min-height:50px;font-size:1rem}
+.help{max-width:620px;margin:20px auto 0;text-align:center;font-size:.88rem;line-height:1.6;color:var(--gray)}
+.help a{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.help a:hover{color:var(--blue)}
+
+@media (max-width:560px){
+  .hero{--fade:180px;padding:16px 0 120px}
+  .formsec{--fade:180px}
+  .hero__logo{width:40px;height:40px}
+  .hero h1{margin-top:16px;font-size:2rem;line-height:1.14}
+  .hero__sub{margin-top:12px;font-size:.98rem;line-height:1.5}
+  .wrap{padding:0 16px}
+  .card{padding:22px 16px 24px;border-radius:14px}
+  .card__h{font-size:1.38rem}
+  .st .btn--blue{width:100%}
+}
 </style>
 <script>
-/* Iframe break-out: if the GHL calendar loaded /booked inside its iframe,
-   send the top window here instead so the pixel runs in the main page.
-   Runs before /pixel.js so the framed copy fires nothing at all. */
+/* Iframe break-out: if a GHL calendar loaded this page inside its iframe, move the
+   top window here instead. Runs before /pixel.js so the framed copy fires nothing. */
 (function () {
   try {
     if (window.top !== window.self) {
@@ -57,42 +78,49 @@
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438247821148118&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
-<div class="page done">
-  <div class="bg" aria-hidden="true"><div class="glow glow--1"></div><div class="glow glow--2"></div></div>
 
-  <header class="done__top">
-    <div class="wrap">
-      <span class="brand" aria-label="Rylo Platforms">
-        <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40">
-        <span class="wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
-      </span>
+<header class="hero">
+  <div class="wrap">
+    <img class="hero__logo" src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="Rylo Platforms" width="48" height="48">
+    <h1 id="bookedH">You're <span class="hl">Booked</span>.</h1>
+    <p class="hero__sub">Your call is on the calendar. Here's what to do before we talk.</p>
+  </div>
+</header>
+
+<main class="formsec">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="card__h">Before Our Call</h2>
+      <ol class="steps">
+        <li class="st"><span class="st__n" aria-hidden="true">1</span><div><h3>Confirm the invite</h3><p>Check your texts and email for your confirmation and Google Meet invite (check spam), then click 'Yes' or 'Add to calendar.'</p></div></li>
+        <li class="st"><span class="st__n" aria-hidden="true">2</span><div><h3>Read the 3-minute info page</h3><p>It covers exactly what we do and how it works.</p><a class="btn btn--blue" href="/info">Read Before Our Call</a></div></li>
+        <li class="st"><span class="st__n" aria-hidden="true">3</span><div><h3>Have your numbers ready</h3><p>Where your leads come from now, your average job size, roughly what you spend on marketing each month, and how many more estimates your team could handle.</p></div></li>
+      </ol>
     </div>
-  </header>
+    <p class="help">Need to reschedule? Use the link in your confirmation text. Questions? <a href="tel:+19255050350">(925) 505-0350</a> · <a href="mailto:info@ryloplatforms.com">info@ryloplatforms.com</a></p>
+  </div>
+</main>
 
-  <main class="done__main">
-    <div class="wrap">
-      <div class="done__card">
-        <div class="check" aria-hidden="true">
-          <span class="check__ring"></span>
-          <span class="check__core">
-            <svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <circle class="check__circle" cx="26" cy="26" r="24" stroke="rgba(186,230,253,.55)" stroke-width="1.5"/>
-              <path class="check__tick" d="M15 27l7.5 7.5L38 19" stroke="#E0F2FE" stroke-width="4"/>
-            </svg>
-          </span>
-        </div>
-        <span class="eyebrow">Meeting confirmed</span>
-        <h1 class="h1">You're booked. <em>We'll see you then.</em></h1>
-        <p class="lead">Check your texts and email for the details.</p>
-      </div>
-    </div>
-  </main>
+<footer class="foot"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><span>© Rylo Platforms</span></footer>
 
-  <footer class="done__foot">
-    <span>© <span class="year">2026</span> Rylo Platforms</span>
-    <a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a>
-  </footer>
-</div>
-<script>var y=document.querySelector('.year');if(y)y.textContent=new Date().getFullYear();</script>
+<script>
+/* First name: from the URL (GHL calendar redirect params) or sessionStorage (saved by /apply) */
+(function () {
+  var name = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    name = q.get('first_name') || q.get('firstName') || q.get('first') || (q.get('name') || '').split(' ')[0] || '';
+    if (!name || /\{\{/.test(name)) name = sessionStorage.getItem('rylo_first_name') || '';
+  } catch (e) {}
+  name = String(name).trim().slice(0, 40);
+  if (!name) return;
+  name = name.charAt(0).toUpperCase() + name.slice(1);
+  var h = document.getElementById('bookedH');
+  h.textContent = "You're ";
+  var s = document.createElement('span'); s.className = 'hl'; s.textContent = 'Booked';
+  h.appendChild(s); h.appendChild(document.createTextNode(', ' + name + '.'));
+})();
+</script>
+<!-- /thank-you: no Lead, no Schedule. Only the site-wide PageView from /pixel.js. -->
 </body>
 </html>
