@@ -30,11 +30,6 @@
       "source": "/tos",
       "destination": "/terms",
       "permanent": true
-    },
-    {
-      "source": "/thank-you",
-      "destination": "/next-steps",
-      "permanent": true
     }
   ],
   "headers": [

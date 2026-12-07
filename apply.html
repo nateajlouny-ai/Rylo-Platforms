@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>See if your area's still open — Rylo Platforms</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<link rel="stylesheet" href="/rylo.css">
+<style>
+.ap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.ap__top{display:flex;justify-content:center;padding:22px 0 6px}
+.ap__top img{width:44px;height:44px;border-radius:50%;object-fit:cover;mix-blend-mode:screen}
+.ap__main{flex:1;padding:18px 0 40px}
+.ap__wrap{width:100%;max-width:560px;margin:0 auto;padding:0 18px}
+.ap__hero{text-align:center;margin:8px auto 26px;max-width:30em}
+.ap__h1{font-family:var(--sans);font-weight:800;font-size:clamp(2rem,1.4rem + 3vw,3rem);line-height:1.08;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.ap__sub{margin-top:14px;font-size:clamp(1rem,.95rem + .3vw,1.12rem);line-height:1.55;color:var(--body);text-wrap:pretty}
+
+.qcard{position:relative;border-radius:20px;padding:26px 20px 24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 80px -40px rgba(0,0,0,.9);overflow:hidden}
+.prog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;min-height:22px}
+.prog__label{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prog__bar{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.07)}
+.prog__fill{height:100%;width:25%;background:linear-gradient(90deg,#2563EB,#38BDF8);box-shadow:0 0 12px rgba(56,189,248,.7);transition:width .45s var(--ease)}
+.back{font-size:.88rem;color:var(--muted);padding:4px 2px;transition:color .2s}
+.back:hover{color:#fff}
+.back[hidden]{display:none}
+
+.step{display:none}
+.step.is-on{display:block;animation:stepIn .38s var(--ease) both}
+.step.is-back{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.is-on{animation:none}.prog__fill{transition:none}}
+.q{font-size:clamp(1.22rem,1.1rem + .6vw,1.5rem);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#fff;margin-bottom:18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;padding:14px 18px;border-radius:14px;text-align:left;font-size:1.04rem;font-weight:600;color:#fff;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transition:background-color .2s,box-shadow .2s,transform .15s}
+.opt::after{content:"→";color:var(--glow);opacity:.55;transition:opacity .2s,transform .2s}
+.opt:hover{background:rgba(56,189,248,.08);box-shadow:inset 0 0 0 1px rgba(56,189,248,.55)}
+.opt:hover::after{opacity:1;transform:translateX(3px)}
+.opt:active{transform:scale(.985)}
+.opt.is-picked{background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1.5px #38BDF8}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f--full{grid-column:1/-1}
+.f label{font-size:.84rem;font-weight:600;color:var(--body)}
+.f input{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:0;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .2s,background-color .2s;-webkit-appearance:none;appearance:none}
+.f input::placeholder{color:rgba(255,255,255,.35)}
+.f input:focus{outline:none;background:rgba(56,189,248,.06);box-shadow:inset 0 0 0 1.5px #38BDF8}
+.f.is-bad input{box-shadow:inset 0 0 0 1.5px #F87171}
+.f__err{display:none;font-size:.8rem;color:#FCA5A5}
+.f.is-bad .f__err{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.8rem;line-height:1.5;color:var(--muted);cursor:pointer}
+.consent input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0;accent-color:#38BDF8;cursor:pointer}
+.submit{width:100%;margin-top:20px}
+.submit[disabled]{opacity:.7;cursor:default}
+
+.done__h{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-align:center;color:#fff;text-wrap:balance}
+.cal{margin-top:20px;border-radius:16px;overflow:hidden;background:#fff;min-height:620px}
+.cal iframe{display:block;width:100%;min-height:620px;border:0}
+.cal__note{margin-top:16px;text-align:center;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.ap.is-done .ap__wrap{max-width:760px}
+.ap.is-done .ap__hero{display:none}
+
+.ap__foot{padding:20px 0 calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:.8rem;color:var(--muted)}
+.ap__foot a{margin:0 9px;transition:color .2s}
+.ap__foot a:hover{color:#fff}
+
+@media (max-width:520px){
+  .fields{grid-template-columns:1fr}
+  .qcard{padding:24px 16px 20px;border-radius:18px}
+  .ap.is-done .ap__wrap{padding:0 10px}
+}
+</style>
+<!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
+<script src="/pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438247821148118&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="page ap" id="ap">
+  <div class="bg" aria-hidden="true"><div class="glow glow--1"></div><div class="glow glow--2"></div></div>
+
+  <header class="ap__top">
+    <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="Rylo Platforms" width="44" height="44">
+  </header>
+
+  <main class="ap__main">
+    <div class="ap__wrap">
+      <div class="ap__hero">
+        <h1 class="ap__h1">See if your area's still open.</h1>
+        <p class="ap__sub">We work with one interior remodeling company per area. Answer 3 quick questions to see if we're a fit.</p>
+      </div>
+
+      <div class="qcard" id="quiz">
+        <div class="prog__bar" aria-hidden="true"><div class="prog__fill" id="progFill"></div></div>
+        <div class="prog">
+          <span class="prog__label" id="progLabel" aria-live="polite">Step 1 of 4</span>
+          <button type="button" class="back" id="back" hidden>← Back</button>
+        </div>
+
+        <section class="step is-on" data-step="1" data-key="work_type">
+          <h2 class="q">What kind of work do you mostly do?</h2>
+          <div class="opts">
+            <button type="button" class="opt">Kitchen &amp; Bath</button>
+            <button type="button" class="opt">Full Remodels</button>
+            <button type="button" class="opt">Flooring</button>
+            <button type="button" class="opt">Cabinets</button>
+            <button type="button" class="opt">Other</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="2" data-key="monthly_jobs">
+          <h2 class="q">About how many jobs do you do a month?</h2>
+          <div class="opts">
+            <button type="button" class="opt">1-3</button>
+            <button type="button" class="opt">4-8</button>
+            <button type="button" class="opt">9-15</button>
+            <button type="button" class="opt">15+</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" data-key="able_to_invest">
+          <h2 class="q">If it's a fit, are you able to invest in growing your company with paid ads and booked estimates?</h2>
+          <div class="opts">
+            <button type="button" class="opt">Yes, ready</button>
+            <button type="button" class="opt">Yes, with a payment plan</button>
+            <button type="button" class="opt">Not right now</button>
+          </div>
+        </section>
+
+        <section class="step" data-step="4">
+          <h2 class="q">Where should we send your info?</h2>
+          <form id="form" novalidate>
+            <div class="fields">
+              <div class="f"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required><span class="f__err">Enter your first name</span></div>
+              <div class="f"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required><span class="f__err">Enter your last name</span></div>
+              <div class="f f--full"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" required><span class="f__err">Enter a valid 10-digit mobile number</span></div>
+              <div class="f f--full"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required><span class="f__err">Enter a valid email</span></div>
+              <div class="f f--full"><label for="company_name">Company name</label><input id="company_name" name="company_name" autocomplete="organization" required><span class="f__err">Enter your company name</span></div>
+              <div class="f f--full"><label for="city">City / Service area</label><input id="city" name="city" autocomplete="address-level2" required><span class="f__err">Enter your city or service area</span></div>
+            </div>
+            <label class="consent"><input type="checkbox" id="sms_consent" name="sms_consent"><span>By checking this box, I agree to receive text messages from Rylo Platforms about my inquiry and appointment. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span></label>
+            <button type="submit" class="btn btn--primary btn--lg submit" id="submit">See if I qualify</button>
+          </form>
+        </section>
+      </div>
+
+      <div id="done" hidden>
+        <h2 class="done__h" id="doneH">You're all set. Grab a time below.</h2>
+        <div class="cal" id="cal"></div>
+        <p class="cal__note">Can't pick a time right now? No problem, someone from our team will reach out shortly.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ap__foot"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a></footer>
+</div>
+
+<script>
+(function () {
+  var WEBHOOK = 'https://services.leadconnectorhq.com/hooks/FtL9BJnEIbzCHFZeIiWe/webhook-trigger/9eb88176-7055-470b-acb6-b0a263af76a6';
+  var CAL_QUALIFIED = 'Zh1Qe6Bh8UEWPYElT5A0', CAL_NOT_QUALIFIED = 'sS5vT4EhTv6mWmdn9XSn';
+  var EMBED_JS = 'https://link.msgsndr.com/js/form_embed.js';
+  var ATTR_KEY = 'rylo_apply_attr', LEAD_KEY = 'rylo_lead_fired', LEAD_MS = 30 * 60 * 1000;
+  var ATTR_FIELDS = ['utm_source', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'];
+
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* Attribution: read utm_* + fbclid from the URL and keep them for the whole visit */
+  var attr = {};
+  try { attr = JSON.parse(ss(ATTR_KEY) || '{}') || {}; } catch (e) { attr = {}; }
+  var qs = new URLSearchParams(location.search), sawAttr = false;
+  ATTR_FIELDS.forEach(function (k) { var v = qs.get(k); if (v) { attr[k] = v; sawAttr = true; } });
+  if (sawAttr || !attr.page_url) attr.page_url = location.href;
+  ss(ATTR_KEY, JSON.stringify(attr));
+
+  /* Steps */
+  var answers = {}, cur = 1, TOTAL = 4;
+  var steps = document.querySelectorAll('.step'), back = document.getElementById('back');
+  var fill = document.getElementById('progFill'), label = document.getElementById('progLabel');
+  function show(n, dir) {
+    cur = n;
+    steps.forEach(function (s) {
+      var on = +s.getAttribute('data-step') === n;
+      s.classList.toggle('is-on', on);
+      s.classList.toggle('is-back', on && dir < 0);
+    });
+    fill.style.width = (n / TOTAL * 100) + '%';
+    label.textContent = 'Step ' + n + ' of ' + TOTAL;
+    back.hidden = n < 2;
+    if (n === TOTAL) setTimeout(function () { var f = document.getElementById('first_name'); if (f && window.matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true }); }, 50);
+  }
+  document.querySelectorAll('.step[data-key]').forEach(function (s) {
+    var key = s.getAttribute('data-key');
+    s.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      s.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('is-picked', o === b); });
+      answers[key] = b.textContent.trim();
+      setTimeout(function () { show(cur + 1, 1); }, 160);
+    });
+  });
+  back.addEventListener('click', function () { if (cur > 1) show(cur - 1, -1); });
+
+  /* Validation */
+  function e164(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 10 && /^[2-9]/.test(d)) return '+1' + d;
+    if (d.length === 11 && d[0] === '1' && /^[2-9]/.test(d[1])) return '+' + d;
+    return null;
+  }
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function check(id) {
+    var v = val(id), ok = !!v;
+    if (id === 'phone') ok = !!e164(v);
+    if (id === 'email') ok = EMAIL_RE.test(v);
+    document.getElementById(id).closest('.f').classList.toggle('is-bad', !ok);
+    return ok;
+  }
+  var FIELDS = ['first_name', 'last_name', 'phone', 'email', 'company_name', 'city'];
+  FIELDS.forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('blur', function () { if (el.value.trim()) check(id); });
+    el.addEventListener('input', function () { if (el.closest('.f').classList.contains('is-bad')) check(id); });
+  });
+
+  /* Webhook: fire-and-forget, retry once */
+  function send(payload) {
+    var body = JSON.stringify(payload);
+    function attempt(n) {
+      fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+        .catch(function () { if (n < 1) setTimeout(function () { attempt(n + 1); }, 1500); });
+    }
+    attempt(0);
+  }
+
+  /* Lead: qualified only, once per 30 minutes */
+  function fireLead() {
+    var last = parseInt(ss(LEAD_KEY), 10);
+    if (last && Date.now() - last < LEAD_MS) return;
+    if (typeof window.fbq !== 'function') return;
+    ss(LEAD_KEY, String(Date.now()));
+    var id = 'lead-' + (typeof window.ryloEventId === 'function' ? window.ryloEventId() : Date.now() + '-' + Math.random().toString(16).slice(2));
+    window.fbq('track', 'Lead', {}, { eventID: id });
+  }
+
+  /* Calendar */
+  var qualified = false;
+  function showCalendar(p) {
+    var id = qualified ? CAL_QUALIFIED : CAL_NOT_QUALIFIED;
+    var q = new URLSearchParams({ first_name: p.first_name, last_name: p.last_name, email: p.email, phone: p.phone, redirect: 'false' });
+    var cal = document.getElementById('cal');
+    var f = document.createElement('iframe');
+    f.src = 'https://api.leadconnectorhq.com/widget/booking/' + id + '?' + q.toString();
+    f.id = id + '_apply';
+    f.setAttribute('scrolling', 'no');
+    f.title = 'Pick a time for your call';
+    f.style.cssText = 'width:100%;border:none;overflow:hidden;';
+    cal.appendChild(f);
+    if (!document.querySelector('script[src="' + EMBED_JS + '"]')) { var s = document.createElement('script'); s.src = EMBED_JS; s.async = true; document.body.appendChild(s); }
+
+    document.getElementById('doneH').textContent = "You're all set, " + p.first_name + '. Grab a time below.';
+    document.getElementById('quiz').hidden = true;
+    document.getElementById('done').hidden = false;
+    document.getElementById('ap').classList.add('is-done');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    /* GHL's own redirect is switched off (redirect=false) so it can never load inside the
+       iframe or go to the wrong page. When the widget reports a booking, move THIS window. */
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d[0] !== 'msgsndr-booking-complete' || e.source !== f.contentWindow) return;
+      location.href = qualified ? '/booked' : '/thank-you';
+    });
+  }
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = FIELDS.filter(function (id) { return !check(id); });
+    if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    var btn = document.getElementById('submit'); btn.disabled = true;
+
+    qualified = !!answers.able_to_invest && answers.able_to_invest !== 'Not right now';
+    var p = {
+      first_name: val('first_name'),
+      last_name: val('last_name'),
+      phone: e164(val('phone')),
+      email: val('email'),
+      company_name: val('company_name'),
+      city: val('city'),
+      work_type: answers.work_type || '',
+      monthly_jobs: answers.monthly_jobs || '',
+      able_to_invest: answers.able_to_invest || '',
+      qualified: qualified ? 'yes' : 'no',
+      sms_consent: document.getElementById('sms_consent').checked ? 'yes' : 'no',
+      utm_source: attr.utm_source || '',
+      utm_campaign: attr.utm_campaign || '',
+      utm_term: attr.utm_term || '',
+      utm_content: attr.utm_content || '',
+      fbclid: attr.fbclid || '',
+      page_url: attr.page_url || location.href
+    };
+    send(p);
+    if (qualified) fireLead(); /* not qualified: no pixel events at all */
+    showCalendar(p);
+  });
+})();
+</script>
+</body>
+</html>

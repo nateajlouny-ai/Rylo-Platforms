@@ -33,7 +33,8 @@
     });
   };
 
-  /* Schedule + Lead for a completed booking. The ONLY function that sends them.
+  /* Schedule (+ Lead) for a completed booking. Schedule always; Lead is skipped
+     when /apply already fired one (sessionStorage rylo_lead_fired, 30 min).
      Called from /booked and from the calendar host page when the GHL widget
      posts "msgsndr-booking-complete". sessionStorage is shared by every
      ryloplatforms.com page in the tab, so whichever runs first wins and the
@@ -55,7 +56,10 @@
       w.sessionStorage.setItem(IDS_KEY, JSON.stringify(ids));
     } catch (e) {}
     w.fbq('track', 'Schedule', {}, { eventID: ids.schedule });
-    w.fbq('track', 'Lead', {}, { eventID: ids.lead });
+    /* Lead only if /apply hasn't already sent one in the last 30 minutes */
+    var leadAt = 0;
+    try { leadAt = parseInt(w.sessionStorage.getItem('rylo_lead_fired'), 10); } catch (e) {}
+    if (!(leadAt && now - leadAt < BOOKED_MS)) w.fbq('track', 'Lead', {}, { eventID: ids.lead });
     return true;
   };
 })(window, document);

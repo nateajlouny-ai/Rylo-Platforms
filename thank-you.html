@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Booked — Rylo Platforms</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/rylo.css">
+<style>
+.done{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.done__top{padding:24px 0}
+.done__main{flex:1;display:flex;align-items:center;padding:24px 0 72px}
+.done__main::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(125,211,252,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.055) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,#000 10%,transparent 75%);pointer-events:none}
+.done__card{max-width:640px;margin:0 auto;text-align:center}
+.check{position:relative;width:112px;height:112px;margin:0 auto 36px}
+.check__ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px rgba(56,189,248,.5);animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.check__core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(56,189,248,.32),rgba(37,99,235,.16) 55%,rgba(5,7,13,.6));box-shadow:inset 0 0 0 1px rgba(56,189,248,.7),0 0 60px rgba(56,189,248,.5),inset 0 0 30px rgba(56,189,248,.3)}
+.check svg{width:56%;height:56%;overflow:visible}
+.check__circle{stroke-dasharray:152;stroke-dashoffset:152;animation:draw 1s var(--ease) .2s forwards}
+.check__tick{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s var(--ease) 1s forwards;filter:drop-shadow(0 0 6px #38BDF8)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done .h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,4.8rem);margin-top:20px}
+.done .lead{margin:22px auto 0;max-width:30em}
+.done__info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.done__info span,.done__info a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;font-size:.92rem;color:var(--body);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .3s,color .3s}
+.done__info a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.6)}
+.done__info svg{width:16px;height:16px;color:var(--glow)}
+.done__home{margin-top:28px}
+.done__foot{padding:24px 0;font-size:.84rem;color:var(--muted);text-align:center}
+.done__foot a{margin:0 10px;transition:color .3s}
+.done__foot a:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.check__circle,.check__tick{stroke-dashoffset:0!important}}
+</style>
+<script>
+/* Iframe break-out: if the GHL calendar loaded /booked inside its iframe,
+   send the top window here instead so the pixel runs in the main page.
+   Runs before /pixel.js so the framed copy fires nothing at all. */
+(function () {
+  try {
+    if (window.top !== window.self) {
+      window.__ryloBreakingOut = true;
+      window.top.location.href = '/thank-you' + window.location.search;
+    }
+  } catch (e) {
+    window.__ryloBreakingOut = false; // top not reachable: show the page here instead
+  }
+})();
+</script>
+<!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
+<script src="/pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1438247821148118&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="page done">
+  <div class="bg" aria-hidden="true"><div class="glow glow--1"></div><div class="glow glow--2"></div></div>
+
+  <header class="done__top">
+    <div class="wrap">
+      <span class="brand" aria-label="Rylo Platforms">
+        <img src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="" width="40" height="40">
+        <span class="wordmark" aria-hidden="true"><b>RYLO</b><small>Platforms</small></span>
+      </span>
+    </div>
+  </header>
+
+  <main class="done__main">
+    <div class="wrap">
+      <div class="done__card">
+        <div class="check" aria-hidden="true">
+          <span class="check__ring"></span>
+          <span class="check__core">
+            <svg viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="check__circle" cx="26" cy="26" r="24" stroke="rgba(186,230,253,.55)" stroke-width="1.5"/>
+              <path class="check__tick" d="M15 27l7.5 7.5L38 19" stroke="#E0F2FE" stroke-width="4"/>
+            </svg>
+          </span>
+        </div>
+        <span class="eyebrow">Meeting confirmed</span>
+        <h1 class="h1">You're booked. <em>We'll see you then.</em></h1>
+        <p class="lead">Check your texts and email for the details.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="done__foot">
+    <span>© <span class="year">2026</span> Rylo Platforms</span>
+    <a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a>
+  </footer>
+</div>
+<script>var y=document.querySelector('.year');if(y)y.textContent=new Date().getFullYear();</script>
+</body>
+</html>
