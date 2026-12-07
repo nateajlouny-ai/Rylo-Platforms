@@ -26,7 +26,8 @@ img{display:block;max-width:100%}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* 1. Hero */
-.hero{background:var(--dark);color:#fff;text-align:center;padding:28px 0 64px}
+/* Hero fades from solid dark into the light form section over its bottom --fade px (no hard edge) */
+.hero{--fade:360px;color:#fff;text-align:center;padding:28px 0 300px;background:linear-gradient(180deg,#05070D 0,#05070D calc(100% - var(--fade)),#080B12 calc(100% - var(--fade) * .88),#10141C calc(100% - var(--fade) * .76),#1E232C calc(100% - var(--fade) * .64),#363C46 calc(100% - var(--fade) * .52),#5B626D calc(100% - var(--fade) * .40),#8A919B calc(100% - var(--fade) * .28),#BBC1C9 calc(100% - var(--fade) * .16),#E4E8ED calc(100% - var(--fade) * .06),#F8FAFC 100%)}
 .hero__logo{width:48px;height:48px;margin:0 auto;border-radius:50%;object-fit:cover}
 .hero h1{max-width:880px;margin:36px auto 0;font-size:clamp(2rem,1.2rem + 3.6vw,3.6rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 .hero__sub{max-width:640px;margin:20px auto 0;font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;color:#9CA3AF;text-wrap:pretty}
@@ -34,8 +35,8 @@ img{display:block;max-width:100%}
 .hero__video iframe{width:100%;height:100%;border:0;display:block}
 
 /* 2. Form card */
-.formsec{background:#F8FAFC;padding:0 0 72px}
-.card{position:relative;max-width:620px;margin:-28px auto 0;padding:32px 28px 30px;background:#fff;border:1px solid var(--blue-200);border-radius:16px;box-shadow:0 10px 30px -12px rgba(15,23,42,.18);scroll-margin-top:16px}
+.formsec{display:flow-root;background:#F8FAFC;padding:0 0 72px}
+.card{position:relative;max-width:620px;margin:-72px auto 0;padding:32px 28px 30px;background:#fff;border:1px solid var(--blue-200);border-radius:16px;box-shadow:0 10px 30px -12px rgba(15,23,42,.18);scroll-margin-top:16px}
 .card__h{font-size:clamp(1.5rem,1.3rem + .8vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-align:center}
 .card__sub{margin-top:8px;text-align:center;color:var(--gray)}
 .prog{margin-top:26px}
@@ -110,7 +111,7 @@ img{display:block;max-width:100%}
 .foot a:hover{color:var(--ink)}
 
 @media (max-width:560px){
-  .hero{padding:22px 0 56px}
+  .hero{--fade:300px;padding:22px 0 240px}
   .hero h1{margin-top:28px}
   .wrap{padding:0 16px}
   .card{padding:26px 16px 22px;border-radius:14px}
@@ -129,7 +130,7 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <img class="hero__logo" src="https://www.image2url.com/r2/default/images/1796155140651-adfccbbf-b4bc-45e4-89bd-b0b316ad990e.png" alt="Rylo Platforms" width="48" height="48">
     <h1>Get <span class="hl">Qualified Homeowners</span> Booked On Your Calendar Every Week. <span class="hl">Exclusive</span> To Your Company.</h1>
-    <p class="hero__sub">We only work with interior remodeling companies, and only one company per area. Answer a few quick questions to see if yours is still open.</p>
+    <p class="hero__sub">We only work with remodeling companies, and only one company per area. Answer a few quick questions to see if yours is still open.</p>
     <!-- VIDEO_URL slot (hidden for now). To add a video: paste the embed URL into src and delete the "hidden" attribute.
     <div class="hero__video" hidden><iframe src="VIDEO_URL" title="Rylo Platforms" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
     -->
@@ -230,7 +231,7 @@ img{display:block;max-width:100%}
       <h2 class="sec__h">Questions</h2>
       <div class="faq__list">
         <details><summary>Are the homeowners shared with other contractors?</summary><p>No. Every homeowner we book is exclusive to your company.</p></details>
-        <details><summary>Who is this for?</summary><p>Established interior remodeling companies: kitchens, baths, flooring, cabinets and full remodels.</p></details>
+        <details><summary>Who is this for?</summary><p>Established remodeling companies: kitchens, baths, flooring, cabinets and full remodels.</p></details>
         <details><summary>What happens on the call?</summary><p>We look at your area, your goals and how many estimates you want, and see if it's a fit.</p></details>
         <details><summary>Do you work with more than one company in my area?</summary><p>No. Once we partner with a company in an area, we stop marketing to other remodelers there.</p></details>
       </div>
