@@ -34,7 +34,18 @@
 .onb-foot{padding:28px 0 32px}
 .onb-foot .foot__bot{margin-top:0;padding-top:0;border-top:0}
 @media (max-width:860px){.onb-steps{grid-template-columns:minmax(0,1fr);max-width:560px}}
-@media (max-width:560px){.onb-hero{padding-top:96px}.onb-call{padding:16px 18px}.onb-form{padding:8px;border-radius:14px}}
+/* Phones: headline, then straight to the form. Steps + "text Nate" box move below it. */
+@media (max-width:560px){
+  .onb-hero{padding:88px 0 20px}
+  .onb-hero .h1{margin-top:14px;font-size:2rem}
+  .onb-hero .lead{margin-top:12px;font-size:1rem;line-height:1.55}
+  .onb-flow{display:flex;flex-direction:column}
+  .onb-note{order:1;margin:0 auto 10px;font-size:.85rem}
+  .onb-form{order:2;padding:8px;border-radius:14px}
+  .onb-help{order:3;padding-bottom:0}
+  .onb-steps{order:4;margin-top:40px}
+  .onb-call{order:5;margin:16px auto 56px;padding:16px 18px}
+}
 </style>
 <!-- Meta Pixel: base code lives once in /pixel.js (init + PageView) -->
 <script src="/pixel.js"></script>
@@ -62,7 +73,7 @@
       </div>
     </section>
 
-    <div class="wrap">
+    <div class="wrap onb-flow">
       <ol class="onb-steps">
         <li class="card onb-step"><span class="onb-step__n" aria-hidden="true">1</span><h2>Fill this out</h2><p>Your service area, the jobs you want, and what makes you different.</p></li>
         <li class="card onb-step"><span class="onb-step__n" aria-hidden="true">2</span><h2>Onboarding call</h2><p>We walk through everything and connect your accounts.</p></li>
