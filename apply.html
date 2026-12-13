@@ -42,7 +42,7 @@ img{display:block;max-width:100%}
 .prog{margin-top:26px}
 .prog__row{display:flex;align-items:center;justify-content:space-between;font-size:.86rem;font-weight:600;color:var(--gray)}
 .prog__track{margin-top:8px;height:6px;border-radius:3px;background:var(--blue-50);overflow:hidden}
-.prog__fill{height:100%;width:25%;background:var(--blue);border-radius:3px;transition:width .4s ease}
+.prog__fill{height:100%;width:33.333%;background:var(--blue);border-radius:3px;transition:width .4s ease}
 .back{margin-top:16px;padding:4px 0;border:0;background:none;font-size:.9rem;color:var(--gray)}
 .back:hover{color:var(--ink)}
 .back[hidden]{display:none}
@@ -159,7 +159,7 @@ img{display:block;max-width:100%}
           <p class="card__sub">Answer a few quick questions to book your call.</p>
 
           <div class="prog">
-            <div class="prog__row"><span id="progLabel" aria-live="polite">Step 1 of 4</span><span id="progPct">25%</span></div>
+            <div class="prog__row"><span id="progLabel" aria-live="polite">Step 1 of 3</span><span id="progPct">33%</span></div>
             <div class="prog__track" aria-hidden="true"><div class="prog__fill" id="progFill"></div></div>
           </div>
           <button type="button" class="back" id="back" hidden>← Back</button>
@@ -176,18 +176,8 @@ img{display:block;max-width:100%}
               </div>
             </section>
 
-            <section class="step" data-step="2" data-key="monthly_jobs">
-              <h3 class="q">About how many jobs do you do a month?</h3>
-              <div class="opts">
-                <button type="button" class="opt">1-3</button>
-                <button type="button" class="opt">4-8</button>
-                <button type="button" class="opt">9-15</button>
-                <button type="button" class="opt">15+</button>
-              </div>
-            </section>
-
-            <section class="step" data-step="3" data-key="able_to_invest">
-              <h3 class="q">If it's a fit, are you able to invest in growing your company with paid ads and booked estimates?</h3>
+            <section class="step" data-step="2" data-key="able_to_invest">
+              <h3 class="q">If it's a fit, are you ready to invest in booked estimates for your business?</h3>
               <div class="opts">
                 <button type="button" class="opt">Yes, ready</button>
                 <button type="button" class="opt">Yes, with a payment plan</button>
@@ -195,7 +185,7 @@ img{display:block;max-width:100%}
               </div>
             </section>
 
-            <section class="step" data-step="4">
+            <section class="step" data-step="3">
               <h3 class="q">Where should we send your info?</h3>
               <form id="form" novalidate>
                 <div class="fields">
@@ -272,7 +262,7 @@ img{display:block;max-width:100%}
   ss(ATTR_KEY, JSON.stringify(attr));
 
   /* Steps */
-  var answers = {}, cur = 1, TOTAL = 4;
+  var answers = {}, cur = 1, TOTAL = 3;
   var steps = document.querySelectorAll('.step'), back = document.getElementById('back');
   var fill = document.getElementById('progFill'), label = document.getElementById('progLabel'), pct = document.getElementById('progPct');
   function show(n, dir) {
@@ -389,7 +379,7 @@ img{display:block;max-width:100%}
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
     /* Every question is required: send them back to any step left unanswered */
-    var missing = ['work_type', 'monthly_jobs', 'able_to_invest'].indexOf(['work_type', 'monthly_jobs', 'able_to_invest'].filter(function (k) { return !answers[k]; })[0]);
+    var missing = ['work_type', 'able_to_invest'].indexOf(['work_type', 'able_to_invest'].filter(function (k) { return !answers[k]; })[0]);
     if (missing > -1) { show(missing + 1, -1); return; }
     var bad = FIELDS.filter(function (id) { return !check(id); });
     if (bad.length) { document.getElementById(bad[0]).focus(); return; }
@@ -407,7 +397,6 @@ img{display:block;max-width:100%}
       company_name: val('company_name'),
       city: val('city'),
       work_type: answers.work_type || '',
-      monthly_jobs: answers.monthly_jobs || '',
       able_to_invest: answers.able_to_invest || '',
       qualified: qualified ? 'yes' : 'no',
       sms_consent: document.getElementById('sms_consent').checked ? 'yes' : 'no',
