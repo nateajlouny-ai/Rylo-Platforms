@@ -28,7 +28,6 @@ img{display:block;max-width:100%}
 /* Dark-to-light fade: starts --fade px above the hero's bottom edge and continues the same
    distance into the form section (behind the card), so the transition is long and seamless */
 .hero{--fade:210px;color:#fff;text-align:center;padding:20px 0 140px;background:linear-gradient(180deg,#05070D 0,#05070D calc(100% - var(--fade) + var(--fade) * 0.00),#07090F calc(100% - var(--fade) + var(--fade) * 0.10),#0C0E14 calc(100% - var(--fade) + var(--fade) * 0.20),#14161C calc(100% - var(--fade) + var(--fade) * 0.30),#1E2026 calc(100% - var(--fade) + var(--fade) * 0.40),#2B2D32 calc(100% - var(--fade) + var(--fade) * 0.50),#393B41 calc(100% - var(--fade) + var(--fade) * 0.60),#494B50 calc(100% - var(--fade) + var(--fade) * 0.70),#5B5D61 calc(100% - var(--fade) + var(--fade) * 0.80),#6C6E73 calc(100% - var(--fade) + var(--fade) * 0.90),#7E8084 calc(100% - var(--fade) + var(--fade) * 1.00))}
-.hero__logo{width:48px;height:48px;margin:0 auto;border-radius:50%;object-fit:cover}
 .hero h1{max-width:880px;margin:22px auto 0;font-size:clamp(2rem,1.2rem + 3vw,3.1rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 .hero__sub{max-width:640px;margin:16px auto 0;font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;color:#fff;text-wrap:pretty}
 .hero__video{max-width:760px;margin:32px auto 0;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
@@ -117,7 +116,6 @@ img{display:block;max-width:100%}
 @media (max-width:560px){
   .hero{--fade:180px;padding:16px 0 120px}
   .formsec{--fade:180px}
-  .hero__logo{width:40px;height:40px}
   .hero h1{margin-top:16px;font-size:1.62rem;line-height:1.14}
   .hero__sub{margin-top:12px;font-size:.98rem;line-height:1.5}
   .wrap{padding:0 16px}
@@ -141,7 +139,6 @@ img{display:block;max-width:100%}
 
 <header class="hero">
   <div class="wrap">
-    <img class="hero__logo" src="/assets/logo-160-6e31e4c0.webp" alt="Rylo Platforms" width="48" height="48">
     <h1>Get <span class="hl">Qualified Homeowners</span> Booked On Your Calendar Every Week. <span class="hl">Exclusive</span> To Your Company.</h1>
     <p class="hero__sub">We only work with remodeling companies, and only one company per area. Answer a few quick questions to see if yours is still open.</p>
     <!-- VIDEO_URL slot (hidden for now). To add a video: paste the embed URL into src and delete the "hidden" attribute.
