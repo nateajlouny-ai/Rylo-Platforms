@@ -54,6 +54,7 @@ img{display:block;max-width:100%}
 @keyframes stepBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.step.is-on{animation:none}.prog__fill{transition:none}}
 .q{font-size:1.18rem;font-weight:700;line-height:1.35;color:var(--ink);text-align:center;margin-bottom:18px;text-wrap:balance}
+.q__sub{display:block;margin-top:6px;font-size:.95rem;font-weight:400;line-height:1.5;color:var(--gray)}
 .opts{display:grid;gap:10px}
 .opt{width:100%;min-height:56px;padding:14px 18px;border:1.5px solid var(--blue-200);border-radius:10px;background:#fff;font-size:1.02rem;font-weight:600;color:var(--ink);text-align:center;transition:background-color .15s,border-color .15s}
 .opt:hover,.opt.is-picked{background:var(--blue-50);border-color:var(--blue)}
@@ -174,11 +175,11 @@ img{display:block;max-width:100%}
             </section>
 
             <section class="step" data-step="2" data-key="able_to_invest">
-              <h3 class="q">If it's a fit, are you ready to invest in booked estimates for your business?</h3>
+              <h3 class="q">Our starter package is about $2,600.<span class="q__sub">Assuming we get on a call and everything makes sense for you, are you able to invest that?</span></h3>
               <div class="opts">
-                <button type="button" class="opt">Yes, ready</button>
+                <button type="button" class="opt">Yes, I can invest that</button>
+                <button type="button" class="opt">No, that's too much right now</button>
                 <button type="button" class="opt">Yes, with a payment plan</button>
-                <button type="button" class="opt">Not right now</button>
               </div>
             </section>
 
@@ -246,6 +247,8 @@ img{display:block;max-width:100%}
   var CAL_QUALIFIED = 'Zh1Qe6Bh8UEWPYElT5A0', CAL_NOT_QUALIFIED = 'sS5vT4EhTv6mWmdn9XSn';
   var EMBED_JS = 'https://link.msgsndr.com/js/form_embed.js';
   var ATTR_KEY = 'rylo_apply_attr', LEAD_KEY = 'rylo_lead_fired', LEAD_MS = 30 * 60 * 1000;
+  /* Investment answers that route to the Strategy Session calendar; "No, that's too much right now" goes to Discovery */
+  var QUALIFIED_ANSWERS = ['Yes, I can invest that', 'Yes, with a payment plan'];
   var ATTR_FIELDS = ['utm_source', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'];
 
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
@@ -385,7 +388,7 @@ img{display:block;max-width:100%}
     if (!consent.checked) { cwrap.classList.add('is-bad'); consent.focus(); return; }
     var btn = document.getElementById('submit'); btn.disabled = true;
 
-    qualified = !!answers.able_to_invest && answers.able_to_invest !== 'Not right now';
+    qualified = QUALIFIED_ANSWERS.indexOf(answers.able_to_invest) > -1;
     var p = {
       first_name: val('first_name'),
       last_name: val('last_name'),
