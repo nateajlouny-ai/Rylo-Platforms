@@ -28,6 +28,7 @@ img{display:block;max-width:100%}
 /* Dark-to-light fade: starts --fade px above the hero's bottom edge and continues the same
    distance into the form section (behind the card), so the transition is long and seamless */
 .hero{--fade:210px;color:#fff;text-align:center;padding:20px 0 140px;background:linear-gradient(180deg,#05070D 0,#05070D calc(100% - var(--fade) + var(--fade) * 0.00),#07090F calc(100% - var(--fade) + var(--fade) * 0.10),#0C0E14 calc(100% - var(--fade) + var(--fade) * 0.20),#14161C calc(100% - var(--fade) + var(--fade) * 0.30),#1E2026 calc(100% - var(--fade) + var(--fade) * 0.40),#2B2D32 calc(100% - var(--fade) + var(--fade) * 0.50),#393B41 calc(100% - var(--fade) + var(--fade) * 0.60),#494B50 calc(100% - var(--fade) + var(--fade) * 0.70),#5B5D61 calc(100% - var(--fade) + var(--fade) * 0.80),#6C6E73 calc(100% - var(--fade) + var(--fade) * 0.90),#7E8084 calc(100% - var(--fade) + var(--fade) * 1.00))}
+.hero__eyebrow{margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#93C5FD}
 .hero h1{max-width:880px;margin:22px auto 0;font-size:clamp(2rem,1.2rem + 3vw,3.1rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 .hero__sub{max-width:640px;margin:16px auto 0;font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;color:#fff;text-wrap:pretty}
 .hero__video{max-width:760px;margin:32px auto 0;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
@@ -117,7 +118,8 @@ img{display:block;max-width:100%}
 @media (max-width:560px){
   .hero{--fade:180px;padding:16px 0 120px}
   .formsec{--fade:180px}
-  .hero h1{margin-top:16px;font-size:1.62rem;line-height:1.14}
+  .hero__eyebrow{margin-top:10px;font-size:.7rem;letter-spacing:.14em}
+  .hero h1{margin-top:12px;font-size:1.62rem;line-height:1.14}
   .hero__sub{margin-top:12px;font-size:.98rem;line-height:1.5}
   .wrap{padding:0 16px}
   .card{padding:20px 16px 22px;border-radius:14px}
@@ -140,8 +142,9 @@ img{display:block;max-width:100%}
 
 <header class="hero">
   <div class="wrap">
-    <h1>Get <span class="hl">Qualified Homeowners</span> Booked On Your Calendar Every Week. You Just <span class="hl">Show Up And Close.</span></h1>
-    <p class="hero__sub">We fully cover the ad spend, find qualified homeowners in your area, and book the estimates straight onto your calendar. Completely exclusive to your service area.</p>
+    <p class="hero__eyebrow">Remodelers Only · One Per Area</p>
+    <h1>We Book <span class="hl">Unlimited Qualified Estimates</span> For Remodelers With <span class="hl">$0 In Ad Spend</span> And No Monthly Retainers</h1>
+    <p class="hero__sub">We run the ads, call every homeowner, and only book the ones with a real project, timeline and budget, straight onto your calendar.</p>
     <!-- VIDEO_URL slot (hidden for now). To add a video: paste the embed URL into src and delete the "hidden" attribute.
     <div class="hero__video" hidden><iframe src="VIDEO_URL" title="Rylo Platforms" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
     -->
